@@ -18,15 +18,19 @@ namespace circles_on_the_form
 
         private void Panel1_MouseDown(object sender, MouseEventArgs e)
         {
-            bool isCtrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
-
-            if (!storage.Select(e.X, e.Y, isCtrl))
+            if (e.Button == MouseButtons.Left)
             {
-                Rectangle bounds = panel1.ClientRectangle;
-                storage.Draw(e.X, e.Y, bounds);
+                bool isCtrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
+
+                if (!storage.Select(e.X, e.Y, isCtrl))
+                {
+                    Rectangle bounds = panel1.ClientRectangle;
+                    storage.Draw(e.X, e.Y, bounds);
+                }
+
+                panel1.Invalidate();
             }
 
-            panel1.Invalidate();
         }
 
         private void Form1_KeyDown(object sender, KeyEventArgs e)

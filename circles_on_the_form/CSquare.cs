@@ -28,7 +28,7 @@ namespace circles_on_the_form
             return false;
         }
 
-        public override Rectangle GetBounds()
+        protected override Rectangle GetBounds()
         {
             int left = point.X - width / 2;
             int top = point.Y - width / 2;

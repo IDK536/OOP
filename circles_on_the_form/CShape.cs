@@ -25,7 +25,7 @@ namespace circles_on_the_form
             return false;
         }
 
-        abstract public Rectangle GetBounds();
+        abstract protected Rectangle GetBounds();
 
         abstract public bool In(int x, int y);
 

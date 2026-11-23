@@ -13,13 +13,6 @@ namespace circles_on_the_form
 
         private int shapeType;
 
-        //private DrawCommand drawCommand;
-        //private SetColorCommand setColorCommand;
-        //private ScaleCommand scaleCommand;
-        //private DeleteCommand deleteCommand;
-        //private MoveCommand moveCommand;
-        //private SelectCommand selectCommand;
-
         public Storage(int shapeType)
         {
             this.shapeType = shapeType;
@@ -102,18 +95,25 @@ namespace circles_on_the_form
 
 
             Stack<Command> commandStack = new Stack<Command>();
+            if (!isCtrlPressed)
+            {
+                for (int i = 0; i < this.shapes.Count; i++)
+                {
+                    if (this.shapes[i].IsSelected && !shapes.Contains(this.shapes[i]))
+                    {
+                        Command command = new SelectCommand(false);
+                        command.Execute(this.shapes[i]);
 
-            bool isUnselected = false;
+                        commandStack.Push(command);
+                    }
+                }
+            }
+
             for (int i = 0; i < shapes.Count; i++)
             {
                 if (shapes[i].IsSelected)
                 {
                     continue;
-                }
-                else if (!isUnselected && !isCtrlPressed)
-                {
-                    Unselect(commandStack);
-                    isUnselected = true;
                 }
 
                 Command command1 = new SelectCommand(true);
