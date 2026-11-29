@@ -101,7 +101,7 @@ namespace circles_on_the_form
                 {
                     if (this.shapes[i].IsSelected && !shapes.Contains(this.shapes[i]))
                     {
-                        Command command = new SelectCommand(false);
+                        Command command = new SetSelectCommand(false);
                         command.Execute(this.shapes[i]);
 
                         commandStack.Push(command);
@@ -116,7 +116,7 @@ namespace circles_on_the_form
                     continue;
                 }
 
-                Command command1 = new SelectCommand(true);
+                Command command1 = new SetSelectCommand(true);
                 command1.Execute(shapes[i]);
 
                 commandStack.Push(command1);
@@ -269,7 +269,7 @@ namespace circles_on_the_form
 
             for (int i = 0; i < selectedShapes.Count; i++)
             {
-                Command command = new SelectCommand(false);
+                Command command = new SetSelectCommand(false);
                 command.Execute(selectedShapes[i]);
                 commandStack.Push(command);
             }
