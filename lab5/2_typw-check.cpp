@@ -133,6 +133,9 @@ void classNameCheck() {
     std::cout << "classname base1: " << base1->className() << '\n';
     std::cout << "classname desc:  " << desc->className() << '\n';
 
+    delete base;
+    delete base1;
+    delete desc;
 }
 
 int main() {
