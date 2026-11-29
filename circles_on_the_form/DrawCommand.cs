@@ -10,23 +10,29 @@ namespace circles_on_the_form
     {
         private List<CShape> shapes;
 
-        private CShape selection;
+        private List<CShape> selections;
 
         public DrawCommand(List<CShape> shapes)
         {
             this.shapes = shapes;
         }
 
-        public override void Execute(CShape shape)
+        public override void Execute(List<CShape> shapes)
         {
-            selection = shape;
+            for (int i = 0; i < shapes.Count; i++)
+            {
+                selections.Add(shapes[i]);
 
-            shapes.Add(shape);
+                this.shapes.Add(shapes[i]);
+            }
         }
 
         public override void UnExecute()
         {
-            shapes.Remove(selection);
+            for (int i = 0; i != shapes.Count; i++)
+            {
+                shapes.Remove(selections[i]);
+            }
         }
     }
 }
