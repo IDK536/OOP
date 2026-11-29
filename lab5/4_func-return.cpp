@@ -6,7 +6,7 @@ public:
         std::cout << "Base::Base()\n";
     }
 
-    Base(Base &base) {
+    Base(const Base &base) {
         std::cout << "Base::Base(const Base &base) copy constructor\n";
     }
 
@@ -44,9 +44,7 @@ Base func4() {
 
     Base *base = new Base();
 
-    Base copy = *base;
-
-    return copy;
+    return *copy;
 }
 
 Base* func5() {

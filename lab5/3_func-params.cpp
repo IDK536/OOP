@@ -25,7 +25,7 @@ public:
         std::cout << "Desc::Desc()" << '\n';
     }
 
-    Desc(const Desc &desc) {
+    Desc(const Desc &desc) Bace(desc){
         std::cout << "Desc::Desc(const Desc &other) copy constructor" << '\n';
     }
 

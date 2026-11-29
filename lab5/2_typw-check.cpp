@@ -10,6 +10,7 @@ class Base {
         virtual std::string className() {
             return "Base";
         }
+
         virtual bool isA(std::string className) {
             if (className == "Base") {
                 return true;
@@ -17,11 +18,15 @@ class Base {
             return false;
         }
 
+        void unVirtualMethod() {
+            std::cout << "Base::unVirtual()" << '\n';
+        }
+
         virtual void virtualMethod() {
             std::cout << "Base::virtualMethod()" << '\n';
         }
 
-        ~Base() {
+        virtual ~Base() {
             std::cout << "Base::~Base()" << '\n';
         }
 };
@@ -42,11 +47,15 @@ class Desc: public Base {
             return Base::isA(className);
         }
 
+        void unVirtualMethod() {
+            std::cout << "Desc::unVirtual()" << '\n';
+        }
+
         void virtualMethod() override {
             std::cout << "Desc::virtualMethod()" << '\n';
         }
 
-        ~Desc() {
+        ~Desc() override {
             std::cout << "Desc::~Desc()" << '\n';
         }
 };
@@ -97,7 +106,7 @@ void isACheck() {
     if (base1->isA("Desc")) {
         std::cout << "base1 is a Desc" << '\n';
         Desc *desc1 = static_cast<Desc*>(base1);
-        desc1->virtualMethod();
+        desc1->unVirtualMethod();
     } else {
         std::cout << "base1 is not a Desc" << '\n';
     }
@@ -114,9 +123,11 @@ void isACheck() {
 }
 
 int main() {
-    // staticCheck();
+    staticCheck();
 
-    // dynamicCheck();
 
-    // isACheck();
+    dynamicCheck();
+
+
+    isACheck();
 }

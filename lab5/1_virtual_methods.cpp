@@ -45,74 +45,79 @@ class Desc: public Base {
     }
 };
 
-void check0() {
-    std::cout << "-------------------------" << '\n';
-
-    Base bace;
-    bace.unVirtualMethod();
-    bace.virtualMethod();
-}
-
-void check1() {
-    std::cout << "-------------------------" << '\n';
-
-    Desc desc;
-    desc.unVirtualMethod();
-    desc.virtualMethod();
-}
-
-void check2() {
-    std::cout << "-------------------------" << '\n';
-
-
-    Base* base = new Desc();
-    base->unVirtualMethod();
-    base->virtualMethod();
-
-    delete base;
-}
-
-void check3() {
-    std::cout << "-------------------------" << '\n';
-
-    Desc* desc = new Desc();
-
-    desc->unVirtualMethod();
-    desc->virtualMethod();
-
-    delete desc;
-}
-
-void check4() {
-    std::cout << "-------------------------" << '\n';
-
-    Base* base = new Base();
-    base->unVirtualMethod();
-    base->virtualMethod();
-
-    delete base;
-}
-
-void check5() {
-    std::cout << "-------------------------" << '\n';
-
-    Base* base = new Base();
-    base->method();
-
-    delete base;
-}
 
 int main() {
 
-    // check0();
+    std::cout << "-------------------------" << '\n';
 
-    // check1();
+    {
 
-    check2();
+        Base bace;
+        bace.unVirtualMethod();
+        bace.virtualMethod();
+    }
 
-    check3();
+    std::cout << "-------------------------" << '\n';
 
-    // check4();
+    {
 
-    // check5();
+        Desc desc;
+        desc.unVirtualMethod();
+        desc.virtualMethod();
+    }
+
+    std::cout << "-------------------------" << '\n';
+
+    {
+
+
+        Base* base = new Desc();
+        base->unVirtualMethod();
+        base->virtualMethod();
+
+        delete base;
+    }
+
+    std::cout << "-------------------------" << '\n';
+
+    {
+
+        Desc* desc = new Desc();
+
+        desc->unVirtualMethod();
+        desc->virtualMethod();
+
+        delete desc;
+    }
+
+    std::cout << "-------------------------" << '\n';
+
+    {
+
+        Base* base = new Base();
+        base->unVirtualMethod();
+        base->virtualMethod();
+
+        delete base;
+    }
+
+    std::cout << "-------------------------" << '\n';
+
+    {
+
+        Base* base = new Base();
+        base->method();
+
+        delete base;
+    }
+
+    std::cout << "-------------------------" << '\n';
+
+    {
+
+        Base* desc = new Desc();
+        desc->method();
+
+        delete desc;
+    }
 }
