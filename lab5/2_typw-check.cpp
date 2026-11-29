@@ -122,6 +122,19 @@ void isACheck() {
     delete desc;
 }
 
+void classNameCheck() {
+    std::cout << "-------------------------" << '\n';
+
+    Base *base = new Base();
+    Base *base1 = new Desc();
+    Desc *desc = new Desc();
+
+    std::cout << "classname base:  " << base->className() << '\n';
+    std::cout << "classname base1: " << base1->className() << '\n';
+    std::cout << "classname desc:  " << desc->className() << '\n';
+
+}
+
 int main() {
     staticCheck();
 
@@ -130,4 +143,6 @@ int main() {
 
 
     isACheck();
+
+    classNameCheck();
 }

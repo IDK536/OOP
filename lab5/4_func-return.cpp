@@ -44,7 +44,7 @@ Base func4() {
 
     Base *base = new Base();
 
-    return *copy;
+    return *base;
 }
 
 Base* func5() {
