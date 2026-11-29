@@ -31,7 +31,7 @@ namespace circles_on_the_form
             return !(negative && positive);
         }
 
-        protected override Rectangle GetBounds()
+        public override Rectangle GetBounds()
         {
             int left = point.X - radius;
             int top = point.Y - radius;

@@ -1,0 +1,70 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace circles_on_the_form
+{
+    internal class CGroup: CShape
+    {
+        private List<CShape> shapes;
+
+        public void Add(CShape shape)
+        {
+            shapes.Add(shape);
+        }
+
+        public void Remove(CShape shape)
+        {
+            shapes.Remove(shape);
+        }
+
+        public override bool In(int x, int y)
+        {
+            for (int i = 0; i < shapes.Count; ++i)
+            {
+                if (shapes[i].In(x, y)) return true;
+            }
+            
+            return false;
+        }
+
+        public override void Move(int deltaX, int deltaY)
+        {
+            for (int i = 0; i < shapes.Count; ++i)
+            {
+                shapes[i].Move(deltaX, deltaY);
+            }
+        }
+
+        public override void Draw(Graphics g)
+        {
+            for (int i = 0; i < shapes.Count; ++i)
+            {
+                shapes[i].Draw(g);
+            }
+        }
+
+        public override Rectangle GetBounds()
+        {
+            Rectangle maxBounds = shapes[0].GetBounds();
+            for (int i = 1; i < shapes.Count; ++i)
+            {
+                Rectangle bounds = shapes[i].GetBounds();
+                maxBounds = Rectangle.Union(bounds, maxBounds);
+            }
+
+            return maxBounds;
+        }
+
+        public override void Scale(int scale)
+        {
+            for (int i = 0; i < shapes.Count; ++i)
+            {
+                shapes[i].Scale(scale);
+            }
+        }
+
+    }
+}

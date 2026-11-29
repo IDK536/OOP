@@ -28,7 +28,7 @@ namespace circles_on_the_form
             return false;
         }
 
-        protected override Rectangle GetBounds()
+        public override Rectangle GetBounds()
         {
             int left = point.X - radius;
             int top = point.Y - radius;
@@ -64,12 +64,6 @@ namespace circles_on_the_form
         public override void Scale(int scale)
         {
             radius += scale;
-        }
-
-        public override void Move(int deltaX, int deltaY)
-        {
-            point.X += deltaX;
-            point.Y += deltaY;
         }
     }
 }

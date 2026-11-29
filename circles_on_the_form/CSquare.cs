@@ -28,7 +28,7 @@ namespace circles_on_the_form
             return false;
         }
 
-        protected override Rectangle GetBounds()
+        public override Rectangle GetBounds()
         {
             int left = point.X - width / 2;
             int top = point.Y - width / 2;
@@ -75,7 +75,6 @@ namespace circles_on_the_form
             points[1] = new Point(this.point.X + width / 2, this.point.Y - width / 2);
             points[2] = new Point(this.point.X + width / 2, this.point.Y + width / 2);
             points[3] = new Point(this.point.X - width / 2, this.point.Y + width / 2);
-
         }
 
     }

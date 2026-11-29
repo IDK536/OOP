@@ -25,12 +25,17 @@ namespace circles_on_the_form
             return false;
         }
 
-        abstract protected Rectangle GetBounds();
+        abstract public Rectangle GetBounds();
 
         abstract public bool In(int x, int y);
 
         abstract public void Draw(Graphics g);
-        abstract public void Move(int deltaX, int deltaY);
+        
+        virtual public void Move(int deltaX, int deltaY)
+        {
+            point.X += deltaX;
+            point.Y += deltaY;
+        }
         abstract public void Scale(int scale);
     }
 }

@@ -7,35 +7,49 @@ using System.Threading.Tasks;
 
 namespace circles_on_the_form
 {
-    internal class DeleteCommand: Command
+    internal class DeleteCommand : Command
     {
         private List<CShape> shapes;
 
-        private CShape selection;
-        private int index;
+        private List<CShapeWithIndex> selections;
 
         public DeleteCommand(List<CShape> shapes)
         {
             this.shapes = shapes;
         }
 
-        public override void Execute(CShape shape)
+        public override void Execute(List<CShape> shapes)
         {
-            selection = shape;
-            index = shapes.IndexOf(selection);
-
-            if (index != -1)
+            for (int i = 0; i < shapes.Count; i++)
             {
-                shapes.Remove(shape);
+                selections.Add(new CShapeWithIndex(shapes[i], this.shapes.IndexOf(shapes[i])));
+
+                this.shapes.Remove(shapes[i]);
             }
         }
 
         public override void UnExecute()
         {
-            if (index != -1)
+            for (int i = selections.Count; i > 0; --i)
             {
-                shapes.Insert(index, selection);
+                selections[i].InsertIn(shapes);
             }
-        } 
+        }
+
+        private class CShapeWithIndex
+        {
+            private CShape shape;
+            private int index;
+
+            public CShapeWithIndex(CShape shape, int index)
+            {
+                this.shape = shape;
+                this.index = index;
+            }
+            public void InsertIn(List<CShape> shapes)
+            {
+                shapes.Insert(index, shape);
+            }
+        }
     }
 }

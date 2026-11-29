@@ -219,6 +219,21 @@ namespace circles_on_the_form
         }
 
 
+        public void Group()
+        {
+            List<CShape> selectedShapes = GetSelectedShapes();
+            if (selectedShapes.Count == 0) return;
+
+
+            Stack<Command> commandStack = new Stack<Command>();
+
+            CShape group = new CGroup();
+
+            Command addCommand = new AddToGroupCommand(group);
+
+        }
+
+
 
         private List<CShape> GetSelectedShapes()
         {
