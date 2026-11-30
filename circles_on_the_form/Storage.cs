@@ -1,15 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace circles_on_the_form
+﻿namespace circles_on_the_form
 {
     internal class Storage
     {
         private List<CShape> shapes = new List<CShape>();
-        private Stack<Stack<Command>> commands = new Stack<Stack<Command>>();
+        private Stack<Command> commands = new Stack<Command>();
 
         private int shapeType;
 
@@ -50,9 +44,10 @@ namespace circles_on_the_form
                 default:
                     throw new ArgumentException("Invalid shape type");
             }
-
             Command command = new DrawCommand(this.shapes);
-            command.Execute(shape);
+            List<CShape> shapes = new List<CShape> { shape };
+            
+            command.Execute(shapes);
 
             commandStack.Push(command);
 
@@ -61,8 +56,6 @@ namespace circles_on_the_form
                 Command uncommand = commandStack.Pop();
                 uncommand.UnExecute();
             }
-
-
             
             commands.Push(commandStack);
         }
@@ -74,12 +67,10 @@ namespace circles_on_the_form
 
             Stack<Command> commandStack = new Stack<Command>();
 
-            for (int i = 0; i < selectedShapes.Count; i++)
-            {
-                Command command = new DeleteCommand(shapes);
-                command.Execute(selectedShapes[i]);
+            Command command = new DeleteCommand(shapes);
+            command.Execute(selectedShapes);
 
-                commandStack.Push(command);
+            commandStack.Push(command);
             }
 
             commands.Push(commandStack);

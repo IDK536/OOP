@@ -12,13 +12,18 @@ namespace circles_on_the_form
 
         private List<CShape> selections;
 
-        public DrawCommand(List<CShape> shapes)
+        private List<CShape> selectionsInForm;
+
+        public DrawCommand(List<CShape> shapes, List<CShape> selectionsInForm)
         {
             this.shapes = shapes;
+            this.selectionsInForm = selectionsInForm;
         }
 
         public override void Execute(List<CShape> shapes)
         {
+
+
             for (int i = 0; i < shapes.Count; i++)
             {
                 selections.Add(shapes[i]);
