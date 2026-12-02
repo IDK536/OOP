@@ -4,35 +4,46 @@ using System.ComponentModel.Design;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using circles_on_the_form.Shape;
 
-namespace circles_on_the_form
+namespace circles_on_the_form.Command
 {
     internal class DeleteCommand : Command
     {
         private List<CShape> shapes;
 
-        private List<CShapeWithIndex> selections;
+        private List<CShapeWithIndex> deleteShapes;
 
-        public DeleteCommand(List<CShape> shapes)
+        public DeleteCommand()
         {
-            this.shapes = shapes;
+
         }
 
-        public override void Execute(List<CShape> shapes)
+        public override bool Execute(List<CShape> shapes)
         {
-            for (int i = 0; i < shapes.Count; i++)
+            this.shapes = shapes;
+            for (int i = 0; i < shapes.Count; ++i)
             {
-                selections.Add(new CShapeWithIndex(shapes[i], this.shapes.IndexOf(shapes[i])));
-
-                this.shapes.Remove(shapes[i]);
+                if (shapes[i].IsSelected)
+                {
+                    deleteShapes.Add(new CShapeWithIndex(shapes[i], this.shapes.IndexOf(shapes[i])));
+                    this.shapes.Remove(shapes[i]);
+                }
             }
+
+            if (deleteShapes.Count > 0)
+            {
+                return true;
+            }
+
+            return false;
         }
 
         public override void UnExecute()
         {
-            for (int i = selections.Count; i > 0; --i)
+            for (int i = deleteShapes.Count; i > 0; --i)
             {
-                selections[i].InsertIn(shapes);
+                deleteShapes[i].InsertIn(shapes);
             }
         }
 

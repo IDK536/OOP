@@ -1,7 +1,13 @@
-﻿namespace circles_on_the_form
+﻿using circles_on_the_form.Shape;
+using circles_on_the_form.Command;
+using circles_on_the_form.Factory;
+
+
+namespace circles_on_the_form
 {
     internal class Storage
     {
+        private Factory defaultFactory = new 
         private List<CShape> shapes = new List<CShape>();
         private Stack<Command> commands = new Stack<Command>();
 
@@ -26,9 +32,6 @@
         }
         public void Draw(int x, int y, Rectangle bounds)
         {
-            Stack<Command> commandStack = new Stack<Command>();
-            Unselect(commandStack);
-
             CShape? shape;
             switch (shapeType)
             {
@@ -44,20 +47,20 @@
                 default:
                     throw new ArgumentException("Invalid shape type");
             }
-            Command command = new DrawCommand(this.shapes);
+
+            List<CShape> selectedShapes = GetSelectedShapes();
+
+            Command command = new DrawCommand(this.shapes, selectedShapes);
             List<CShape> shapes = new List<CShape> { shape };
             
             command.Execute(shapes);
 
-            commandStack.Push(command);
-
             if (!shape.InWindow(bounds.Height, bounds.Width))
             {
-                Command uncommand = commandStack.Pop();
-                uncommand.UnExecute();
+                command.UnExecute();
             }
             
-            commands.Push(commandStack);
+            commands.Push(command);
         }
 
         public void Remove()
@@ -65,37 +68,32 @@
             List<CShape> selectedShapes = GetSelectedShapes();
             if (selectedShapes.Count == 0) return;
 
-            Stack<Command> commandStack = new Stack<Command>();
 
             Command command = new DeleteCommand(shapes);
             command.Execute(selectedShapes);
 
-            commandStack.Push(command);
-            }
 
-            commands.Push(commandStack);
+
+            commands.Push(command);
         }
 
         public bool Select(int x, int y, bool isCtrlPressed)
         {
-            List<CShape> shapes = FindShapes(x, y);
-            if (shapes.Count == 0)
+            List<CShape> findShapes = FindShapes(x, y);
+            if (findShapes.Count == 0)
             {
                 return false;
             }
 
-
-            Stack<Command> commandStack = new Stack<Command>();
+            List<CShape> unselectShapes = new List<CShape>();
             if (!isCtrlPressed)
             {
-                for (int i = 0; i < this.shapes.Count; i++)
+                List<CShape> selectedShapes = GetSelectedShapes();
+                for (int i = 0; i < selectedShapes.Count; i++)
                 {
-                    if (this.shapes[i].IsSelected && !shapes.Contains(this.shapes[i]))
+                    if (findShapes.Contains(selectedShapes[i]))
                     {
-                        Command command = new SetSelectCommand(false);
-                        command.Execute(this.shapes[i]);
-
-                        commandStack.Push(command);
+                        unselectShapes.Add(selectedShapes[i]);
                     }
                 }
             }
@@ -224,12 +222,36 @@
 
         }
 
+        public void Load(string path)
+        {
+            StreamReader reader = new StreamReader(path);
+
+            int count = int.Parse(reader.ReadLine());
+
+            for (int i = 0; i < count; ++i)
+            {
+
+            }
+        }
+
+        public void Save(string path)
+        {
+            StreamWriter writer = new StreamWriter(path);
+
+            writer.WriteLine(shapes.Count);
+
+            for (int i = 0; i < shapes.Count; ++i)
+            {
+
+            }
+        }
+
 
 
         private List<CShape> GetSelectedShapes()
         {
             List<CShape> selectedShapes = new List<CShape>();
-            for (int i = 0; i < shapes.Count; i++)
+            for (int i = 0; i < shapes.Count; ++i)
             {
                 if (shapes[i].IsSelected)
                 {

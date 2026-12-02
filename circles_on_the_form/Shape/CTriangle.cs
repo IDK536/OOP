@@ -1,10 +1,11 @@
-﻿using System;
+﻿using circles_on_the_form.Factory;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace circles_on_the_form
+namespace circles_on_the_form.Shape
 {
     internal class CTriangle: CShape
     {
@@ -69,6 +70,21 @@ namespace circles_on_the_form
             point.X += deltaX;
             point.Y += deltaY;
             UpdatePoints();
+        }
+
+        public override void Save(StreamWriter writer)
+        {
+            writer.WriteLine("Triangle");
+            writer.WriteLine($"{point.X} {point.Y} {radius} {color.ToArgb()}");
+        }
+
+        public override void Load(StreamReader reader, IShapefactory factory)
+        {
+            string[] data = reader.ReadLine()!.Split();
+            point.X = int.Parse(data[0]);
+            point.Y = int.Parse(data[1]);
+            radius = int.Parse(data[2]);
+            color = Color.FromArgb(int.Parse(data[3]));
         }
 
 

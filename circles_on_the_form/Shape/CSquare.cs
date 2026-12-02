@@ -1,10 +1,11 @@
-﻿using System;
+﻿using circles_on_the_form.Factory;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace circles_on_the_form
+namespace circles_on_the_form.Shape
 {
     internal class CSquare: CShape
     {
@@ -13,15 +14,15 @@ namespace circles_on_the_form
 
         public CSquare(int x, int y)
         {
-            this.point.X = x;
-            this.point.Y = y;
+            point.X = x;
+            point.Y = y;
             UpdatePoints();
         }
 
         public override bool In(int x, int y)
         {
-            if (x >= this.point.X - width / 2 && x <= this.point.X + width / 2 &&
-                y >= this.point.Y - width / 2 && y <= this.point.Y + width / 2)
+            if (x >= point.X - width / 2 && x <= point.X + width / 2 &&
+                y >= point.Y - width / 2 && y <= point.Y + width / 2)
             {
                 return true;
             }
@@ -69,12 +70,28 @@ namespace circles_on_the_form
         }
 
 
+        public override void Save(StreamWriter writer)
+        {
+            writer.WriteLine("Square");
+            writer.WriteLine($"{point.X} {point.Y} {width} {color.ToArgb()}");
+        }
+
+        public override void Load(StreamReader reader, IShapefactory factory)
+        {
+            string[] data = reader.ReadLine()!.Split();
+            point.X = int.Parse(data[0]);
+            point.Y = int.Parse(data[1]);
+            width = int.Parse(data[2]);
+            color = Color.FromArgb(int.Parse(data[3]));
+        }
+
+
         private void UpdatePoints()
         {
-            points[0] = new Point(this.point.X - width / 2, this.point.Y - width / 2);
-            points[1] = new Point(this.point.X + width / 2, this.point.Y - width / 2);
-            points[2] = new Point(this.point.X + width / 2, this.point.Y + width / 2);
-            points[3] = new Point(this.point.X - width / 2, this.point.Y + width / 2);
+            points[0] = new Point(point.X - width / 2, point.Y - width / 2);
+            points[1] = new Point(point.X + width / 2, point.Y - width / 2);
+            points[2] = new Point(point.X + width / 2, point.Y + width / 2);
+            points[3] = new Point(point.X - width / 2, point.Y + width / 2);
         }
 
     }

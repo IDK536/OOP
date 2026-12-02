@@ -1,10 +1,11 @@
-﻿using System;
+﻿using circles_on_the_form.Factory;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace circles_on_the_form
+namespace circles_on_the_form.Shape
 {
     internal class CCircle: CShape
     {
@@ -13,13 +14,13 @@ namespace circles_on_the_form
 
         public CCircle(int x, int y)
         {
-            this.point.X = x;
-            this.point.Y = y;
+            point.X = x;
+            point.Y = y;
         }
 
         public override bool In(int x, int y)
         {
-            int distance = (x - this.point.X) * (x - this.point.X) + (y - this.point.Y) * (y - this.point.Y);
+            int distance = (x - point.X) * (x - point.X) + (y - point.Y) * (y - point.Y);
 
             if (distance < radius * radius)
             { 
@@ -64,6 +65,21 @@ namespace circles_on_the_form
         public override void Scale(int scale)
         {
             radius += scale;
+        }
+
+        public override void Save(StreamWriter writer)
+        {
+            writer.WriteLine("Circle");
+            writer.WriteLine($"{point.X} {point.Y} {radius} {color.ToArgb()}");
+        }
+
+        public override void Load(StreamReader reader, IShapefactory factory)
+        {
+            string[] data = reader.ReadLine()!.Split();
+            point.X = int.Parse(data[0]);
+            point.Y = int.Parse(data[1]);
+            radius = int.Parse(data[2]);
+            color = Color.FromArgb(int.Parse(data[3]));
         }
     }
 }

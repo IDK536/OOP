@@ -1,10 +1,11 @@
-﻿using System;
+﻿using circles_on_the_form.Factory;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace circles_on_the_form
+namespace circles_on_the_form.Shape
 {
     internal class CGroup: CShape
     {
@@ -63,6 +64,31 @@ namespace circles_on_the_form
             for (int i = 0; i < shapes.Count; ++i)
             {
                 shapes[i].Scale(scale);
+            }
+        }
+
+        public override void Save(StreamWriter writer)
+        {
+            writer.WriteLine("Group");
+            writer.WriteLine(shapes.Count);
+            for (int i = 0;i < shapes.Count; ++i)
+            {
+                shapes[i].Save(writer);
+            }
+        }
+
+        public override void Load(StreamReader reader, IShapefactory factory)
+        {
+            int length = int.Parse(reader.ReadLine()!);
+
+            for (int i = 0; i < length; ++i)
+            {
+                string type = reader.ReadLine()!;
+
+                CShape shape = factory.CreateShape(type);
+
+                shape.Load(reader, factory);
+                shapes.Add(shape);
             }
         }
 

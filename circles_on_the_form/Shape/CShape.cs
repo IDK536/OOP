@@ -1,10 +1,11 @@
-﻿using System;
+﻿using circles_on_the_form.Factory;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace circles_on_the_form
+namespace circles_on_the_form.Shape
 {
     abstract class CShape
     {
@@ -37,5 +38,8 @@ namespace circles_on_the_form
             point.Y += deltaY;
         }
         abstract public void Scale(int scale);
+
+        abstract public void Save(StreamWriter writer);
+        abstract public void Load(StreamReader reader, IShapefactory factory);
     }
 }

@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using circles_on_the_form.Shape;
 
-namespace circles_on_the_form
+namespace circles_on_the_form.Command
 {
     internal class ScaleCommand: Command
     {
@@ -17,14 +18,24 @@ namespace circles_on_the_form
             this.scale = scale;
         }
 
-        public override void Execute(List<CShape> shapes)
+        public override bool Execute(List<CShape> shapes)
         {
             for (int i = 0; i < shapes.Count; i++)
             {
-                selections.Add(shapes[i]);
+                if (shapes[i].IsSelected)
+                {
+                    selections.Add(shapes[i]);
 
-                shapes[i].Scale(scale);
+                    shapes[i].Scale(scale);
+                }
             }
+
+            if (selections.Count > 0)
+            {
+                return true;
+            }
+
+            return false;
         }
 
         public override void UnExecute()
