@@ -1,5 +1,5 @@
 ﻿using circles_on_the_form.Shape;
-using circles_on_the_form.Command;
+using circles_on_the_form.Commands;
 using circles_on_the_form.Factory;
 
 
@@ -7,7 +7,7 @@ namespace circles_on_the_form
 {
     internal class Storage
     {
-        private Factory defaultFactory = new 
+        private DefaultShapeFactory defaultFactory = new DefaultShapeFactory();
         private List<CShape> shapes = new List<CShape>();
         private Stack<Command> commands = new Stack<Command>();
 

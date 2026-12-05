@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using circles_on_the_form.Shape;
 
-namespace circles_on_the_form.Command
+namespace circles_on_the_form.Commands
 {
     internal class CompositeCommand: Command
     {
