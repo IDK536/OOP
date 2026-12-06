@@ -86,6 +86,8 @@ namespace circles_on_the_form.Shape
             point.Y = int.Parse(data[1]);
             radius = int.Parse(data[2]);
             color = Color.FromArgb(int.Parse(data[3]));
+
+            UpdatePoints();
         }
 
 

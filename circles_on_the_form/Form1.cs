@@ -15,7 +15,7 @@ namespace circles_on_the_form
         DefaultShapeFactory factory;
         Dictionary<Keys, Command> CommandList;
 
-        
+
         public Form1()
         {
             commandManager = new CommandManager();
@@ -66,11 +66,11 @@ namespace circles_on_the_form
                 else
                 {
                     CShape shape = factory.CreateShape(SelectedShapeType, e.X, e.Y);
-                    
+
                     command = new DrawCommand(shape);
                 }
 
-                if(commandManager.Run(command, storage))
+                if (commandManager.Run(command, storage))
                 {
                     panel1.Invalidate();
                 }
@@ -101,17 +101,18 @@ namespace circles_on_the_form
                     return;
             }
             Command command;
-            
+
             if (e.KeyData == Keys.R)
             {
                 e.SuppressKeyPress = true;
 
                 ColorDialog dialog = new ColorDialog();
-                if (dialog.ShowDialog() == DialogResult.OK)
+                if (dialog.ShowDialog() != DialogResult.OK)
                 {
-                    command = new SetColorCommand(dialog.Color);
+                    return;
                 }
-                return;
+
+                command = new SetColorCommand(dialog.Color);
             }
             else if (CommandList.TryGetValue(e.KeyData, out var template))
             {
@@ -127,7 +128,7 @@ namespace circles_on_the_form
             {
                 panel1.Invalidate();
             }
-            
+
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -148,6 +149,49 @@ namespace circles_on_the_form
         private void panel1_SizeChanged(object sender, EventArgs e)
         {
             storage.UpdateRectangle(panel1.ClientRectangle);
+        }
+
+        private void saveAsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using SaveFileDialog dialog = new SaveFileDialog
+            {
+                Title = "Сохранить рисунок",
+                FileName = "Image.txt",
+                Filter = "(*.txt)|*.txt",
+                DefaultExt = "txt",
+                AddExtension = true,
+            };
+
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            storage.Save(dialog.FileName);
+        }
+
+        private void loadAsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using OpenFileDialog dialog = new OpenFileDialog
+            {
+                Title = "Загрузить рисунок",
+                Filter = "(*.txt)|*.txt",
+            };
+
+            if (dialog.ShowDialog(this) != DialogResult.OK)
+                return;
+
+            try
+            {
+                storage.Load(dialog.FileName, factory);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Не удалось открыть файл",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            commandManager.Clear();
+            panel1.Invalidate();
         }
     }
 }

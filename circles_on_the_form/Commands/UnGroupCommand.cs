@@ -11,7 +11,6 @@ namespace circles_on_the_form.Commands
     {
         private Storage? storage;
         private List<CShapeWithIndex> selections = new();
-        private int index;
 
         public override bool Execute(Storage storage)
         {
@@ -27,7 +26,7 @@ namespace circles_on_the_form.Commands
                         storage.Add(group[j]);
                     }
 
-                    selections.Add(new CShapeWithIndex(group, storage.IndexOf(group)));
+                    selections.Add(new CShapeWithIndex(group, i));
 
                     storage.Remove(group);
                 }

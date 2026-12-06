@@ -32,16 +32,22 @@
             button1 = new Button();
             button2 = new Button();
             button3 = new Button();
+            menuStrip1 = new MenuStrip();
+            fiToolStripMenuItem = new ToolStripMenuItem();
+            saveAsToolStripMenuItem = new ToolStripMenuItem();
+            loadAsToolStripMenuItem = new ToolStripMenuItem();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
             // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = SystemColors.Control;
             panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Location = new Point(12, 12);
+            panel1.Location = new Point(12, 27);
             panel1.MinimumSize = new Size(200, 200);
             panel1.Name = "panel1";
-            panel1.Size = new Size(518, 287);
+            panel1.Size = new Size(518, 272);
             panel1.TabIndex = 0;
             panel1.SizeChanged += panel1_SizeChanged;
             panel1.Paint += Panel1_Paint;
@@ -83,6 +89,36 @@
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
             // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { fiToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(700, 24);
+            menuStrip1.TabIndex = 4;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // fiToolStripMenuItem
+            // 
+            fiToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { saveAsToolStripMenuItem, loadAsToolStripMenuItem });
+            fiToolStripMenuItem.Name = "fiToolStripMenuItem";
+            fiToolStripMenuItem.Size = new Size(37, 20);
+            fiToolStripMenuItem.Text = "&File";
+            // 
+            // saveAsToolStripMenuItem
+            // 
+            saveAsToolStripMenuItem.Name = "saveAsToolStripMenuItem";
+            saveAsToolStripMenuItem.Size = new Size(180, 22);
+            saveAsToolStripMenuItem.Text = "Save as...";
+            saveAsToolStripMenuItem.Click += saveAsToolStripMenuItem_Click;
+            // 
+            // loadAsToolStripMenuItem
+            // 
+            loadAsToolStripMenuItem.Name = "loadAsToolStripMenuItem";
+            loadAsToolStripMenuItem.Size = new Size(180, 22);
+            loadAsToolStripMenuItem.Text = "Load as...";
+            loadAsToolStripMenuItem.Click += loadAsToolStripMenuItem_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -92,13 +128,18 @@
             Controls.Add(button2);
             Controls.Add(button1);
             Controls.Add(panel1);
+            Controls.Add(menuStrip1);
             KeyPreview = true;
+            MainMenuStrip = menuStrip1;
             Margin = new Padding(3, 2, 3, 2);
             MinimumSize = new Size(700, 350);
             Name = "Form1";
             Text = "Form1";
             KeyDown += Form1_KeyDown;
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -107,5 +148,9 @@
         private Button button1;
         private Button button2;
         private Button button3;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem fiToolStripMenuItem;
+        private ToolStripMenuItem saveAsToolStripMenuItem;
+        private ToolStripMenuItem loadAsToolStripMenuItem;
     }
 }

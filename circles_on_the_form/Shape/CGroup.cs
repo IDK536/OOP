@@ -96,9 +96,12 @@ namespace circles_on_the_form.Shape
 
         public override void Load(StreamReader reader, IShapefactory factory)
         {
-            int length = int.Parse(reader.ReadLine()!);
+            string countLine = reader.ReadLine()!;
 
-            for (int i = 0; i < length; ++i)
+            if (!int.TryParse(countLine, out int count) || count <= 0)
+                throw new InvalidDataException("Некорректное количество фигур в группе.");
+
+            for (int i = 0; i < count; ++i)
             {
                 string type = reader.ReadLine()!;
 

@@ -25,7 +25,7 @@ namespace circles_on_the_form.Commands
                     storage[i].IsSelected = false;
                     group.Add(storage[i]);
 
-                    selections.Add(new CShapeWithIndex(storage[i], storage.IndexOf(storage[i])));
+                    selections.Add(new CShapeWithIndex(storage[i], i));
 
                     storage.Remove(storage[i]);
 
@@ -33,13 +33,15 @@ namespace circles_on_the_form.Commands
                 }
             }
             this.selection = group;
+            group.IsSelected = true;
+            storage.Add(group);
 
             if (group.GetCount() > 1)
             {
-                group.IsSelected = true;
-                storage.Add(group);
                 return true;
             }
+
+            UnExecute();
 
             return false;
         }
@@ -48,7 +50,7 @@ namespace circles_on_the_form.Commands
         {
             storage!.Remove(selection!);
 
-            for (int i = 0; i <  selections.Count; ++i)
+            for (int i = selections.Count - 1; i >= 0; --i)
             {
                 selection[i].IsSelected = true;
                 selections[i].InsertIn(storage!);

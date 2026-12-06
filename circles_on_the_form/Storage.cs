@@ -265,27 +265,38 @@ namespace circles_on_the_form
             }
         }
 
-        public void Load(string path)
+        public void Load(string path, IShapefactory factory)
         {
-            StreamReader reader = new StreamReader(path);
+            using StreamReader reader = new StreamReader(path);
 
-            int count = int.Parse(reader.ReadLine()!);
+            if (!int.TryParse(reader.ReadLine(), out int count) || count < 0)
+                throw new InvalidDataException("Некорректное количество фигур.");
+
+            List<CShape> loaded = new List<CShape>();
 
             for (int i = 0; i < count; ++i)
-            {
+            { 
+                string type = reader.ReadLine()!;
 
+                CShape shape = factory.CreateShape(type)!;
+
+                shape.Load(reader, factory);
+                loaded.Add(shape);
             }
+
+            shapes.Clear();
+            shapes.AddRange(loaded);
         }
 
         public void Save(string path)
         {
-            StreamWriter writer = new StreamWriter(path);
+            using StreamWriter writer = new StreamWriter(path);
 
             writer.WriteLine(shapes.Count);
 
             for (int i = 0; i < shapes.Count; ++i)
             {
-
+                shapes[i].Save(writer);
             }
         }
 
@@ -304,7 +315,6 @@ namespace circles_on_the_form
 
         public void Add(CShape shape) => shapes.Add(shape);
         public void Insert(int index, CShape shape) => shapes.Insert(index, shape);
-        public int IndexOf(CShape shape) => shapes.IndexOf(shape);
         public int GetCount() => shapes.Count;
         public void Remove(CShape shape) => shapes.Remove(shape);
         public CShape this[int index] => shapes[index];

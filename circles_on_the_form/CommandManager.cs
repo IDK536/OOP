@@ -34,6 +34,9 @@ namespace circles_on_the_form
             return false;
         }
 
-
+        public void Clear()
+        {
+            commands.Clear();
+        }
     }
 }

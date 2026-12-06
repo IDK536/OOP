@@ -12,10 +12,7 @@ namespace circles_on_the_form.Commands
     {
         private Storage? storage;
 
-        private List<CShapeWithIndex>? deleteShapes;
-
-        public DeleteCommand() { }
-        private DeleteCommand(DeleteCommand command) { }
+        private List<CShapeWithIndex> deleteShapes = new();
 
         public override bool Execute(Storage storage)
         {
@@ -24,7 +21,7 @@ namespace circles_on_the_form.Commands
             {
                 if (storage[i].IsSelected)
                 {
-                    deleteShapes!.Add(new CShapeWithIndex(storage[i], this.storage.IndexOf(storage[i])));
+                    deleteShapes!.Add(new CShapeWithIndex(storage[i], i));
                     this.storage.Remove(storage[i]);
                 }
             }
@@ -47,7 +44,7 @@ namespace circles_on_the_form.Commands
 
         public override Command Clone()
         {
-            return new DeleteCommand(this);
+            return new DeleteCommand();
         }
     }
 }
