@@ -26,10 +26,9 @@ namespace circles_on_the_form.Factory
                 case "Group":
                     return new CGroup();
                 default:
-                    break;
-                    
+                    throw new InvalidDataException($"Неизвестный тип: {type}");
+
             }
-            return null;
         }
 
     }

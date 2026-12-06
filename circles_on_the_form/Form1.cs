@@ -165,7 +165,16 @@ namespace circles_on_the_form
             if (dialog.ShowDialog(this) != DialogResult.OK)
                 return;
 
-            storage.Save(dialog.FileName);
+            try
+            {
+                storage.Save(dialog.FileName);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Не удалось открыть файл",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void loadAsToolStripMenuItem_Click(object sender, EventArgs e)
