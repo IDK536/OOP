@@ -17,6 +17,7 @@ namespace circles_on_the_form.Shape
             shapes.Add(shape);
         }
 
+        
         public CShape this[int index] => shapes[index];
 
         public int GetCount() => shapes.Count;
@@ -42,6 +43,14 @@ namespace circles_on_the_form.Shape
             for (int i = 0; i < shapes.Count; ++i)
             {
                 shapes[i].Move(deltaX, deltaY);
+            }
+        }
+
+        public override void SetColor(Color color)
+        {
+            for (int i = 0; i < shapes.Count; ++i)
+            {
+                shapes[i].SetColor(color);
             }
         }
 

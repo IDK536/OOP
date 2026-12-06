@@ -23,6 +23,7 @@ namespace circles_on_the_form.Commands
                 {
                     deleteShapes!.Add(new CShapeWithIndex(storage[i], i));
                     this.storage.Remove(storage[i]);
+                    --i;
                 }
             }
 

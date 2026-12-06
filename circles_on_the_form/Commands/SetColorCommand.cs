@@ -29,7 +29,7 @@ namespace circles_on_the_form.Commands
                 if (storage[i].IsSelected)
                 {
                     selections.Add(new  ShapeWithPrevColor(storage[i], storage[i].color));
-                    storage[i].color = color;
+                    storage[i].SetColor(color);
                 }
             }
             if (selections.Count > 0)
@@ -66,7 +66,7 @@ namespace circles_on_the_form.Commands
 
             public void SwitchToPrevColor()
             {
-                shape.color = color;
+                shape.SetColor(color);
             }
         }
     }

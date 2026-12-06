@@ -11,10 +11,14 @@ namespace circles_on_the_form.Shape
     {
         protected int penThickness = 1;
         protected Point point;
-        public Color color { get;  set; } = Color.Black;
+        public Color color { get; protected set; } = Color.Black;
 
         public bool IsSelected { get; set; } = false;
 
+        virtual public void SetColor(Color color)
+        {
+            this.color = color;
+        }
         public bool InWindow(Rectangle bounds)
         {
             Rectangle shapeBounds = GetBounds();

@@ -24,9 +24,12 @@ namespace circles_on_the_form.Commands
                     {
                         group[j].IsSelected = true;
                         storage.Add(group[j]);
+                        --j;
                     }
 
                     selections.Add(new CShapeWithIndex(group, i));
+
+                    --i;
 
                     storage.Remove(group);
                 }
