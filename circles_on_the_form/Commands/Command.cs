@@ -9,7 +9,9 @@ namespace circles_on_the_form.Commands
 {
     abstract class Command
     {
-        abstract public bool Execute(List<CShape> shape);
+        abstract public bool Execute(Storage storage);
         abstract public void UnExecute();
+
+        abstract public Command Clone();
     }
 }

@@ -10,28 +10,26 @@ namespace circles_on_the_form.Commands
 {
     internal class DeleteCommand : Command
     {
-        private List<CShape> shapes;
+        private Storage? storage;
 
-        private List<CShapeWithIndex> deleteShapes;
+        private List<CShapeWithIndex>? deleteShapes;
 
-        public DeleteCommand()
+        public DeleteCommand() { }
+        private DeleteCommand(DeleteCommand command) { }
+
+        public override bool Execute(Storage storage)
         {
-
-        }
-
-        public override bool Execute(List<CShape> shapes)
-        {
-            this.shapes = shapes;
-            for (int i = 0; i < shapes.Count; ++i)
+            this.storage = storage;
+            for (int i = 0; i < storage.GetCount(); ++i)
             {
-                if (shapes[i].IsSelected)
+                if (storage[i].IsSelected)
                 {
-                    deleteShapes.Add(new CShapeWithIndex(shapes[i], this.shapes.IndexOf(shapes[i])));
-                    this.shapes.Remove(shapes[i]);
+                    deleteShapes!.Add(new CShapeWithIndex(storage[i], this.storage.IndexOf(storage[i])));
+                    this.storage.Remove(storage[i]);
                 }
             }
 
-            if (deleteShapes.Count > 0)
+            if (deleteShapes!.Count > 0)
             {
                 return true;
             }
@@ -41,26 +39,15 @@ namespace circles_on_the_form.Commands
 
         public override void UnExecute()
         {
-            for (int i = deleteShapes.Count; i > 0; --i)
+            for (int i = deleteShapes!.Count; i > 0; --i)
             {
-                deleteShapes[i].InsertIn(shapes);
+                deleteShapes[i].InsertIn(storage!);
             }
         }
 
-        private class CShapeWithIndex
+        public override Command Clone()
         {
-            private CShape shape;
-            private int index;
-
-            public CShapeWithIndex(CShape shape, int index)
-            {
-                this.shape = shape;
-                this.index = index;
-            }
-            public void InsertIn(List<CShape> shapes)
-            {
-                shapes.Insert(index, shape);
-            }
+            return new DeleteCommand(this);
         }
     }
 }

@@ -15,12 +15,22 @@ namespace circles_on_the_form.Commands
             this.commands = commands;
         }
 
-        public override bool Execute(List<CShape> shapes)
+        private CompositeCommand(CompositeCommand Command)
+        {
+            commands = new List<Command>(Command.commands.Count);
+
+            for (int i = 0; i < Command.commands.Count; i++)
+            {
+                commands.Add(Command.commands[i].Clone());
+            }
+        }
+
+        public override bool Execute(Storage storage)
         {
             bool is_execute = true;
             for (int i = 0; i < commands.Count; i++)
             {
-                if (!commands[i].Execute(shapes))
+                if (!commands[i].Execute(storage))
                 {
                     is_execute = false;
                 }
@@ -35,6 +45,11 @@ namespace circles_on_the_form.Commands
             {
                 commands[i].UnExecute();
             }
+        }
+
+        public override Command Clone()
+        {
+            return new CompositeCommand(this);
         }
     }
 }

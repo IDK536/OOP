@@ -14,12 +14,12 @@ namespace circles_on_the_form.Shape
 
         public bool IsSelected { get; set; } = false;
 
-        public bool InWindow(int bottomBorder, int rightBorder)
+        public bool InWindow(Rectangle bounds)
         {
             Rectangle shapeBounds = GetBounds();
             if (shapeBounds.Width > 0 && shapeBounds.Height > 0 &&
-                shapeBounds.Left >= 0 && shapeBounds.Right <= rightBorder &&
-                shapeBounds.Top >= 0 && shapeBounds.Bottom <= bottomBorder)
+                shapeBounds.Left >= 0 && shapeBounds.Right <= bounds.Width &&
+                shapeBounds.Top >= 0 && shapeBounds.Bottom <= bounds.Height)
             {
                 return true;
             }

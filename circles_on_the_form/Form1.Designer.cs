@@ -43,6 +43,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(518, 287);
             panel1.TabIndex = 0;
+            panel1.SizeChanged += panel1_SizeChanged;
             panel1.Paint += Panel1_Paint;
             panel1.MouseDown += Panel1_MouseDown;
             // 

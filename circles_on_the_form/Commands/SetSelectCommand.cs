@@ -11,7 +11,7 @@ namespace circles_on_the_form.Commands
     {
         private int x;
         private int y;
-        private List<CShape> selections;
+        private List<CShape> selections = new();
 
         public SetSelectCommand(int x, int y)
         {
@@ -19,15 +19,20 @@ namespace circles_on_the_form.Commands
             this.y = y;
         }
 
-        public override bool Execute(List<CShape> shapes)
+        private SetSelectCommand(SetSelectCommand command)
         {
-            for (int i = 0; i < shapes.Count; i++)
+            this.x = command.x;
+            this.y = command.y;
+        }
+        public override bool Execute(Storage storage)
+        {
+            for (int i = 0; i < storage.GetCount(); i++)
             {
-                if (shapes[i].In(x, y))
+                if (storage[i].In(x, y) && !storage[i].IsSelected)
                 {
-                    selections.Add(shapes[i]);
+                    selections.Add(storage[i]);
 
-                    shapes[i].IsSelected = true;
+                    storage[i].IsSelected = true;
                 }
             }
 
@@ -45,6 +50,11 @@ namespace circles_on_the_form.Commands
             {
                 selections[i].IsSelected = false;
             }
+        }
+
+        public override Command Clone()
+        {
+            return new SetSelectCommand(this);
         }
     }
 }

@@ -1,14 +1,39 @@
+using circles_on_the_form.Commands;
+using circles_on_the_form.Factory;
+using circles_on_the_form.Shape;
+
 namespace circles_on_the_form
 {
     public partial class Form1 : Form
     {
         private const int move = 10;
         private const int scale = 10;
+        private string SelectedShapeType = "Square";
 
-        Storage storage = new Storage(0);
+        Storage storage;
+        CommandManager commandManager;
+        DefaultShapeFactory factory;
+        Dictionary<Keys, Command> CommandList;
+
+        
         public Form1()
         {
+            commandManager = new CommandManager();
+            factory = new DefaultShapeFactory();
+            CommandList = new Dictionary<Keys, Command>
+            {
+                { Keys.Delete, new DeleteCommand() },
+                { Keys.E, new ScaleCommand(scale) },
+                { Keys.Q, new ScaleCommand(-scale) },
+                { Keys.A, new MoveCommand(-move, 0) },
+                { Keys.D, new MoveCommand(move, 0) },
+                { Keys.W, new MoveCommand(0, -move) },
+                { Keys.S, new MoveCommand(0, move) },
+            };
+
             InitializeComponent();
+
+            storage = new Storage(panel1.ClientRectangle);
         }
 
         private void Panel1_Paint(object sender, PaintEventArgs e)
@@ -22,108 +47,105 @@ namespace circles_on_the_form
             {
                 bool isCtrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
 
-                if (!storage.Select(e.X, e.Y, isCtrl))
+                Command command;
+
+                if (storage.IsShape(e.X, e.Y))
                 {
-                    Rectangle bounds = panel1.ClientRectangle;
-                    storage.Draw(e.X, e.Y, bounds);
+
+                    if (!isCtrl)
+                    {
+                        command = new SmartSetSelectCommand(e.X, e.Y);
+                    }
+                    else
+                    {
+                        command = new SetSelectCommand(e.X, e.Y);
+                    }
+                }
+                else
+                {
+                    CShape shape = factory.CreateShape(SelectedShapeType, e.X, e.Y);
+                    
+                    command = new DrawCommand(shape);
                 }
 
-                panel1.Invalidate();
+                if(commandManager.Run(command, storage))
+                {
+                    panel1.Invalidate();
+                }
             }
 
         }
 
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.D1)
+            switch (e.KeyData)
             {
-                storage.SwitchTyep(0);
+                case Keys.D1:
+                    SelectedShapeType = "Circle";
+                    return;
+                case Keys.D2:
+                    SelectedShapeType = "Square";
+                    return;
+                case Keys.D3:
+                    SelectedShapeType = "Triangle";
+                    return;
+                case Keys.Control | Keys.Z:
+                    e.SuppressKeyPress = true;
+
+                    if (commandManager.Undo())
+                    {
+                        panel1.Invalidate();
+                    }
+                    return;
             }
-            else if (e.KeyCode == Keys.D2)
+            Command command;
+            
+            if (e.KeyData == Keys.R)
             {
-                storage.SwitchTyep(1);
-            }
-            else if (e.KeyCode == Keys.D3)
-            {
-                storage.SwitchTyep(2);
-            }
-            else if (e.KeyCode == Keys.R)
-            {
+                e.SuppressKeyPress = true;
+
                 ColorDialog dialog = new ColorDialog();
                 if (dialog.ShowDialog() == DialogResult.OK)
                 {
-                    storage.SetColor(dialog.Color);
+                    command = new SetColorCommand(dialog.Color);
                 }
+                return;
+            }
+            else if (CommandList.TryGetValue(e.KeyData, out var template))
+            {
+                e.SuppressKeyPress = true;
+                command = template.Clone();
+            }
+            else
+            {
+                return;
+            }
 
-                panel1.Invalidate();
-            }
-            else if (e.KeyCode == Keys.Delete)
+            if (commandManager.Run(command, storage))
             {
-                storage.Remove();
                 panel1.Invalidate();
             }
-            else if (e.KeyCode == Keys.E)
-            {
-                Rectangle bounds = panel1.ClientRectangle;
-
-                storage.Scale(scale, bounds);
-                panel1.Invalidate();
-            }
-            else if (e.KeyCode == Keys.Q)
-            {
-                Rectangle bounds = panel1.ClientRectangle;
-
-                storage.Scale(-scale, bounds);
-                panel1.Invalidate();
-            }
-            else if (e.KeyCode == Keys.A)
-            {
-                Rectangle bounds = panel1.ClientRectangle;
-
-                storage.Move(-move, 0, bounds);
-                panel1.Invalidate();
-            }
-            else if (e.KeyCode == Keys.D)
-            {
-                Rectangle bounds = panel1.ClientRectangle;
-
-                storage.Move(move, 0, bounds);
-                panel1.Invalidate();
-            }
-            else if (e.KeyCode == Keys.W)
-            {
-                Rectangle bounds = panel1.ClientRectangle;
-
-                storage.Move(0, -move, bounds);
-                panel1.Invalidate();
-            }
-            else if (e.KeyCode == Keys.S)
-            {
-                Rectangle bounds = panel1.ClientRectangle;
-
-                storage.Move(0, move, bounds);
-                panel1.Invalidate();
-            }
-            else if (e.KeyCode == Keys.Z)
-            {
-                storage.Undo();
-                panel1.Invalidate();
-            }
+            
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            storage.SwitchTyep(0);
+            SelectedShapeType = "Circle";
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            storage.SwitchTyep(1);
+            SelectedShapeType = "Square";
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            storage.SwitchTyep(2);
+            SelectedShapeType = "Triangle";
+        }
+
+        private void panel1_SizeChanged(object sender, EventArgs e)
+        {
+            storage.UpdateRectangle(panel1.ClientRectangle);
         }
     }
 }

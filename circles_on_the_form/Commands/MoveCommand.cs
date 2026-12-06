@@ -11,25 +11,39 @@ namespace circles_on_the_form.Commands
         private int deltaX;
         private int deltaY;
 
-        private List<CShape> selections;
+        private List<CShape> selections = new();
         public MoveCommand(int deltaX, int deltaY)
         {
             this.deltaX = deltaX;
             this.deltaY = deltaY;
         }
 
-        public override bool Execute(List<CShape> shapes)
+        private MoveCommand(MoveCommand command)
         {
-            for (int i = 0; i < shapes.Count; i++)
+            this.deltaX = command.deltaX;
+            this.deltaY = command.deltaY;
+        }
+
+        public override bool Execute(Storage storage)
+        {
+            for (int i = 0; i < storage.GetCount(); ++i)
             {
-                if (shapes[i].IsSelected)
+                if (storage[i].IsSelected)
                 {
-                    selections.Add(shapes[i]);
-                    shapes[i].Move(deltaX, deltaY);
+                    selections.Add(storage[i]);
+                    storage[i].Move(deltaX, deltaY);
+                    if (!storage[i].InWindow(storage.bounds))
+                    {
+                        for (int j = 0; j < selections.Count; ++j)
+                        {
+                            selections[j].Move(-deltaX, -deltaY);
+                        }
+                        return false;
+                    }
                 }
             }
 
-            if (shapes.Count > 0)
+            if (selections.Count > 0)
             {
                 return true;
             }
@@ -43,6 +57,11 @@ namespace circles_on_the_form.Commands
             {
                 selections[i].Move(-deltaX, -deltaY);
             }
+        }
+
+        public override Command Clone()
+        {
+            return new MoveCommand(this);
         }
     }
 

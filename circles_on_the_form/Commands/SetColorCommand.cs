@@ -17,14 +17,19 @@ namespace circles_on_the_form.Commands
             this.color = color;
         }
 
-        public override bool Execute(List<CShape> shapes)
+        private SetColorCommand(SetColorCommand command)
         {
-            for (int i = 0; i < shapes.Count; ++i)
+            this.color = command.color;
+        }
+
+        public override bool Execute(Storage storage)
+        {
+            for (int i = 0; i < storage.GetCount(); ++i)
             {
-                if (shapes[i].IsSelected)
+                if (storage[i].IsSelected)
                 {
-                    selections.Add(new  ShapeWithPrevColor(shapes[i], shapes[i].color);
-                    shapes[i].color = color;
+                    selections.Add(new  ShapeWithPrevColor(storage[i], storage[i].color));
+                    storage[i].color = color;
                 }
             }
             if (selections.Count > 0)
@@ -41,6 +46,11 @@ namespace circles_on_the_form.Commands
             {
                 selections[i].SwitchToPrevColor();
             }
+        }
+
+        public override Command Clone()
+        {
+            return new SetColorCommand(this);
         }
 
         private class ShapeWithPrevColor

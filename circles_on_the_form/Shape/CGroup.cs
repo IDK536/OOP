@@ -9,12 +9,17 @@ namespace circles_on_the_form.Shape
 {
     internal class CGroup: CShape
     {
-        private List<CShape> shapes;
+        private List<CShape> shapes = new() ;
 
         public void Add(CShape shape)
         {
             shapes.Add(shape);
         }
+
+        public CShape this[int index] => shapes[index];
+
+        public int GetCount() => shapes.Count;
+        public bool IsEmpty() => shapes.Count == 0;
 
         public void Remove(CShape shape)
         {

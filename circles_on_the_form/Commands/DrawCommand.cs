@@ -10,29 +10,52 @@ namespace circles_on_the_form.Commands
 {
     internal class DrawCommand: Command
     {
-        private List<CShape> shapes;
+        private Storage? storage;
 
-        CShape shape;
+        private CShape? shape;
+        List<CShape> selections = new List<CShape>();
         public DrawCommand(CShape shape)
         {
             this.shape = shape;
         }
 
-        public override bool Execute(List<CShape> shapes)
+        private DrawCommand(DrawCommand Command) {}
+
+        public override bool Execute(Storage storage)
         {
-            this.shapes = shapes;
-            if (shape == null)
+            if (shape == null || !shape.InWindow(storage.bounds))
             {
                 return false;
             }
-            shapes.Add(shape);
+
+            for (int i = 0; i < storage.GetCount(); ++i)
+            {
+                if (storage[i].IsSelected)
+                {
+                    storage[i].IsSelected = false;
+                    selections.Add(storage[i]);
+                }
+            }
+
+            this.storage = storage;
+
+            storage.Add(shape);
 
             return true;
         }
 
         public override void UnExecute()
         {
-            shapes.Remove(shape);
+            storage!.Remove(shape!);
+            for (int i = 0; i < selections.Count; ++i)
+            {
+                selections[i].IsSelected = true;
+            }
+        }
+
+        public override Command Clone()
+        {
+            return new DrawCommand(this);
         }
     }
 }

@@ -11,22 +11,37 @@ namespace circles_on_the_form.Commands
     {
         private int scale; 
             
-        private List<CShape> selections;
+        private List<CShape> selections = new();
 
         public ScaleCommand(int scale)
         {
             this.scale = scale;
         }
 
-        public override bool Execute(List<CShape> shapes)
+        private ScaleCommand(ScaleCommand command)
         {
-            for (int i = 0; i < shapes.Count; i++)
-            {
-                if (shapes[i].IsSelected)
-                {
-                    selections.Add(shapes[i]);
+            this.scale = command.scale;
+        }
 
-                    shapes[i].Scale(scale);
+        public override bool Execute(Storage storage)
+        {
+            for (int i = 0; i < storage.GetCount(); ++i)
+            {
+                if (storage[i].IsSelected)
+                {
+                    selections.Add(storage[i]);
+
+                    storage[i].Scale(scale);
+
+                    if (!storage[i].InWindow(storage.bounds))
+                    {
+                        for (int j = 0; j < selections.Count; ++j)
+                        {
+                            selections[j].Scale(-scale);
+                        }
+
+                        return false;
+                    }
                 }
             }
 
@@ -44,6 +59,11 @@ namespace circles_on_the_form.Commands
             {
                 selections[i].Scale(-scale);
             }
+        }
+
+        public override Command Clone()
+        {
+            return new ScaleCommand(this);
         }
     }
 }
