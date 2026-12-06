@@ -37,7 +37,7 @@ namespace circles_on_the_form.Commands
 
         public override void UnExecute()
         {
-            for (int i = deleteShapes!.Count; i > 0; --i)
+            for (int i = deleteShapes!.Count - 1; i >= 0; --i)
             {
                 deleteShapes[i].InsertIn(storage!);
             }

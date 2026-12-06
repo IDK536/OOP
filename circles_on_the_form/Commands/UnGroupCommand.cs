@@ -16,20 +16,17 @@ namespace circles_on_the_form.Commands
         {
             this.storage = storage;
 
-            for (int i = 0; i < storage.GetCount(); ++i)
+            for (int i = storage.GetCount() - 1; i >= 0 ; --i)
             {
                 if (storage[i].IsSelected && storage[i] is CGroup group)
                 {
                     for (int j = 0; j < group.GetCount(); ++j)
                     {
                         group[j].IsSelected = true;
-                        storage.Add(group[j]);
-                        --j;
+                        storage.Insert(i + j, group[j]);
                     }
 
                     selections.Add(new CShapeWithIndex(group, i));
-
-                    --i;
 
                     storage.Remove(group);
                 }
