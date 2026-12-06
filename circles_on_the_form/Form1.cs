@@ -29,6 +29,8 @@ namespace circles_on_the_form
                 { Keys.D, new MoveCommand(move, 0) },
                 { Keys.W, new MoveCommand(0, -move) },
                 { Keys.S, new MoveCommand(0, move) },
+                { Keys.G, new GroupCommand() },
+                { Keys.H, new UnGroupCommand() },
             };
 
             InitializeComponent();

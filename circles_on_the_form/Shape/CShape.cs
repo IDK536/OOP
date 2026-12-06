@@ -9,6 +9,7 @@ namespace circles_on_the_form.Shape
 {
     abstract class CShape
     {
+        protected int penThickness = 1;
         protected Point point;
         public Color color { get;  set; } = Color.Black;
 

@@ -1,6 +1,7 @@
 ﻿using circles_on_the_form.Factory;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -49,6 +50,17 @@ namespace circles_on_the_form.Shape
             for (int i = 0; i < shapes.Count; ++i)
             {
                 shapes[i].Draw(g);
+            }
+
+            if (IsSelected)
+            {
+                Rectangle bounds = GetBounds();
+                using var pen = new Pen(Color.Blue, 1)
+                {
+                    DashStyle = DashStyle.Dash
+                };
+                bounds.Inflate(4, 4);
+                g.DrawRectangle(pen, bounds);
             }
         }
 

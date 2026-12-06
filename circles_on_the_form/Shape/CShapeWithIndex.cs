@@ -8,7 +8,7 @@ namespace circles_on_the_form.Shape
 {
     internal class CShapeWithIndex
     {
-        private CShape shape;
+        public CShape shape { get; private set; }
         private int index;
 
         public CShapeWithIndex(CShape shape, int index)
@@ -19,6 +19,10 @@ namespace circles_on_the_form.Shape
         public void InsertIn(Storage storage)
         {
             storage.Insert(index, shape);
+        }
+        public void Unselect()
+        {
+            shape.IsSelected = false;
         }
     }
 }

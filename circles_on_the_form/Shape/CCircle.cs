@@ -1,6 +1,7 @@
 ﻿using circles_on_the_form.Factory;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,7 +11,7 @@ namespace circles_on_the_form.Shape
     internal class CCircle: CShape
     {
 
-        public int radius = 50;
+        public int radius = 30;
 
         public CCircle(int x, int y)
         {
@@ -40,25 +41,19 @@ namespace circles_on_the_form.Shape
 
         public override void Draw(Graphics g)
         {
+            var bounds = GetBounds();
+
+            using var brush = new SolidBrush(color);
+            g.FillEllipse(brush, bounds);
+
             if (IsSelected)
             {
-                g.DrawEllipse(
-                    Pens.Blue,
-                    point.X - radius,
-                    point.Y - radius,
-                    radius * 2,
-                    radius * 2
-                );
-            }
-            else
-            {
-                g.DrawEllipse(
-                    new Pen(color),
-                    point.X - radius,
-                    point.Y - radius,
-                    radius * 2,
-                    radius * 2
-                );
+                using var pen = new Pen(Color.Blue, 1)
+                {
+                    DashStyle = DashStyle.Dash
+                };
+                bounds.Inflate(4, 4);
+                g.DrawRectangle(pen, bounds);
             }
         }
 

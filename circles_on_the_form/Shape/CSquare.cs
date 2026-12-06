@@ -1,6 +1,7 @@
 ﻿using circles_on_the_form.Factory;
 using System;
 using System.Collections.Generic;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,7 +10,7 @@ namespace circles_on_the_form.Shape
 {
     internal class CSquare: CShape
     {
-        private int width = 100;
+        private int width = 60;
         private Point[] points = new Point[4];
 
         public CSquare(int x, int y)
@@ -40,19 +41,19 @@ namespace circles_on_the_form.Shape
 
         public override void Draw(Graphics g)
         {
+            var bounds = GetBounds();
+
+            using var brush = new SolidBrush(color);
+            g.FillRectangle(brush, bounds);
+
             if (IsSelected)
             {
-                g.DrawPolygon(
-                    Pens.Blue,
-                    points
-                );
-            }
-            else
-            {
-                g.DrawPolygon(
-                    new Pen(color),
-                    points
-                );
+                using var pen = new Pen(Color.Blue, 1)
+                {
+                    DashStyle = DashStyle.Dash
+                };
+                bounds.Inflate(4, 4);
+                g.DrawRectangle(pen, bounds);
             }
         }
 
