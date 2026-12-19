@@ -23,9 +23,10 @@ namespace OOP.DefaultShapes
         {
             return new List<ShapeRegistration>
                 {
-                new ShapeRegistration("Круг (1)", "Circle", Keys.D1),
-                new ShapeRegistration("Квадрат (2)", "Square", Keys.D2),
-                new ShapeRegistration("Треугольник (3)", "Triangle", Keys.D3)
+                new ShapeRegistration("Круг (1)", CCircle.typeName, Keys.D1),
+                new ShapeRegistration("Квадрат (2)", CSquare.typeName, Keys.D2),
+                new ShapeRegistration("Треугольник (3)", CTriangle.typeName, Keys.D3),
+                new ShapeRegistration(null, CGroup.typeName, Keys.None)
             };
         }
     }

@@ -10,6 +10,8 @@ namespace OOP.DefaultShapes
 {
     public class CGroup : CShape
     {
+        public const string typeName = "Group";
+
         private List<CShape> shapes = new();
 
         public CGroup() { }

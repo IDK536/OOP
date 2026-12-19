@@ -15,11 +15,11 @@ namespace OOP.Core
 
     public class ShapeRegistration
     {
-        public string Title { get; protected set; }
+        public string? Title { get; protected set; }
         public string Type { get; protected set; }
         public Keys Shortcut { get; protected set; }
 
-        public ShapeRegistration(string title, string type, Keys shortcut)
+        public ShapeRegistration(string? title, string type, Keys shortcut)
         {
             Title = title;
             Type = type;

@@ -10,6 +10,7 @@ namespace OOP.DefaultShapes
 {
     internal class CCircle: CShape
     {
+        public const string typeName = "Circle";
 
         public int radius = 30;
 

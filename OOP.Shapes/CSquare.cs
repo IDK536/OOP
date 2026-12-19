@@ -10,6 +10,9 @@ namespace OOP.DefaultShapes
 {
     internal class CSquare: CShape
     {
+        public const string typeName = "Square";
+
+
         private int width = 60;
         private Point[] points = new Point[4];
 

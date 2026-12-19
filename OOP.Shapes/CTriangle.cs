@@ -10,6 +10,9 @@ namespace OOP.DefaultShapes
 {
     internal class CTriangle: CShape
     {
+        public const string typeName = "Triangle";
+
+
         private int radius = 30;
         Point[] points = new Point[3];
 

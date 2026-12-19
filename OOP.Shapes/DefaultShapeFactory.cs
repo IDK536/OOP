@@ -13,13 +13,13 @@ namespace OOP.DefaultShapes
         {
             switch (type)
             {
-                case "Circle":
+                case CCircle.typeName:
                     return new CCircle(x, y);
-                case "Square":
+                case CSquare.typeName:
                     return new CSquare(x, y);
-                case "Triangle":
+                case CTriangle.typeName:
                     return new CTriangle(x, y);
-                case "Group":
+                case CGroup.typeName:
                     return new CGroup();
                 default:
                     throw new InvalidDataException($"Неизвестный тип: {type}");

@@ -53,7 +53,7 @@ namespace OOP.GroupCommand
 
             for (int i = selections.Count - 1; i >= 0; --i)
             {
-                selection[i].IsSelected = true;
+                selection![i].IsSelected = true;
                 selections[i].InsertIn(storage!);
             }
         }
