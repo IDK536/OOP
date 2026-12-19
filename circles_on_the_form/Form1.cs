@@ -1,41 +1,163 @@
 using circles_on_the_form.Commands;
-using circles_on_the_form.Factory;
-using circles_on_the_form.Shape;
+using OOP.Core;
+using System.IO;
+using System.Reflection;
 
 namespace circles_on_the_form
 {
     public partial class Form1 : Form
     {
-        private const int move = 10;
-        private const int scale = 10;
-        private string SelectedShapeType = "Square";
+        private string? SelectedShapeType;
 
-        Storage storage;
-        CommandManager commandManager;
-        DefaultShapeFactory factory;
-        Dictionary<Keys, Command> CommandList;
+
+        private ToolStripMenuItem commandsMenu = new("Команды");
+        private ToolStripMenuItem shapesMenu = new("Фигуры");
+
+
+        private Storage storage;
+        private CommandManager commandManager;
+
+        private Dictionary<Keys, Command> CommandList = new Dictionary<Keys, Command>();
+
+        private Dictionary<Keys, string> ShapeList = new Dictionary<Keys, string>();
+        private IShapeFactory ShapeFactory;
+        //private Dictionary<CShape, IShapeFactory> ShapeFactoryList = new Dictionary<CShape, IShapeFactory>();
 
 
         public Form1()
         {
             commandManager = new CommandManager();
-            factory = new DefaultShapeFactory();
-            CommandList = new Dictionary<Keys, Command>
-            {
-                { Keys.Delete, new DeleteCommand() },
-                { Keys.E, new ScaleCommand(scale) },
-                { Keys.Q, new ScaleCommand(-scale) },
-                { Keys.A, new MoveCommand(-move, 0) },
-                { Keys.D, new MoveCommand(move, 0) },
-                { Keys.W, new MoveCommand(0, -move) },
-                { Keys.S, new MoveCommand(0, move) },
-                { Keys.G, new GroupCommand() },
-                { Keys.H, new UnGroupCommand() },
-            };
+
+
 
             InitializeComponent();
 
+            menuStrip1.Items.Add(commandsMenu);
+            menuStrip1.Items.Add(shapesMenu);
+
+            CompositeShapeFactory compositeShapeFactory = new CompositeShapeFactory();
+            ShapeFactory = compositeShapeFactory;
+
+            try
+            {
+                LoadPlugins(compositeShapeFactory);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Ошибка загрузки плагинов",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
             storage = new Storage(panel1.ClientRectangle);
+        }
+
+        private void LoadPlugins(CompositeShapeFactory compositeShapeFactory)
+        {
+            string folder = Path.Combine(AppContext.BaseDirectory, "Plugins");
+            if (!Directory.Exists(folder))
+                return;
+
+            foreach (string filePath in Directory.GetFiles(folder, "*.dll"))
+            {
+                Assembly assembly = Assembly.LoadFrom(filePath);
+                if (assembly != null)
+                {
+                    foreach (var type in assembly.GetExportedTypes())
+                    {
+                        if (type.IsClass && !type.IsAbstract && typeof(ICommandPlugin).IsAssignableFrom(type))
+                        {
+                            if (Activator.CreateInstance(type) is ICommandPlugin plugin)
+                            {
+                                RegisterCommandPlugin(plugin);
+                            }
+                        }
+                        else if (type.IsClass && !type.IsAbstract && typeof(IShapePlugin).IsAssignableFrom(type))
+                        {
+                            if (Activator.CreateInstance(type) is IShapePlugin plugin)
+                            {
+                                RegisterShapePlugin(plugin, compositeShapeFactory);
+                                //factory.RegisterShape(plugin.GetShapeType(), plugin.GetShapeCreator());
+                            }
+                        }
+                    }
+                }
+            }
+
+            ShapeFactory = compositeShapeFactory;
+        }
+        private void RegisterCommandPlugin(ICommandPlugin plugin)
+        {
+            ToolStripMenuItem pluginMenu = new ToolStripMenuItem(plugin.GetCommandPluginName());
+
+            foreach (var entry in plugin.GetCommands())
+            {
+                if (entry.Template == null)
+                {
+                    continue;
+                }
+
+                if (entry.Shortcut != Keys.None)
+                {
+                    CommandList.Add(entry.Shortcut, entry.Template);
+                }
+                if (entry.Title != null)
+                {
+                    ToolStripMenuItem commandItem = new ToolStripMenuItem(entry.Title);
+                    commandItem.Click += (sender, e) =>
+                    {
+                        if (commandManager.Run(entry.Template.Clone(), storage))
+                        {
+                            panel1.Invalidate();
+                        }
+                    };
+
+                    pluginMenu.DropDownItems.Add(commandItem);
+                }
+
+            }
+
+            commandsMenu.DropDownItems.Add(pluginMenu);
+        }
+
+        private void RegisterShapePlugin(IShapePlugin plugin, CompositeShapeFactory compositeShapeFactory)
+        {
+            ToolStripMenuItem pluginMenu = new ToolStripMenuItem(plugin.GetShapePluginName());
+
+            IShapeFactory pluginFactory = plugin.GetShapeFactory();
+
+            if (pluginFactory == null)
+            {
+                return;
+            }
+
+            foreach (var entry in plugin.GetShapes())
+            {
+                if (entry.Type == null)
+                {
+                    continue;
+                }
+
+                compositeShapeFactory.Register(entry.Type, pluginFactory);
+
+                if (entry.Shortcut != Keys.None)
+                {
+                    ShapeList.TryAdd(entry.Shortcut, entry.Type);
+                }
+
+                if (entry.Title != null)
+                {
+                    SelectedShapeType ??= entry.Type;
+
+                    ToolStripMenuItem shapeItem = new ToolStripMenuItem(entry.Title);
+                    shapeItem.Click += (sender, e) =>
+                    {
+                        SelectedShapeType = entry.Type;
+                    };
+                    pluginMenu.DropDownItems.Add(shapeItem);
+                }
+            }
+
+            shapesMenu.DropDownItems.Add(pluginMenu);
         }
 
         private void Panel1_Paint(object sender, PaintEventArgs e)
@@ -45,6 +167,9 @@ namespace circles_on_the_form
 
         private void Panel1_MouseDown(object sender, MouseEventArgs e)
         {
+            if (SelectedShapeType is null)
+                return;
+
             if (e.Button == MouseButtons.Left)
             {
                 bool isCtrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
@@ -65,7 +190,7 @@ namespace circles_on_the_form
                 }
                 else
                 {
-                    CShape shape = factory.CreateShape(SelectedShapeType, e.X, e.Y);
+                    CShape shape = ShapeFactory.CreateShape(SelectedShapeType, e.X, e.Y);
 
                     command = new DrawCommand(shape);
                 }
@@ -80,26 +205,17 @@ namespace circles_on_the_form
 
         private void Form1_KeyDown(object sender, KeyEventArgs e)
         {
-            switch (e.KeyData)
+            if (e.KeyData == (Keys.Control | Keys.Z))
             {
-                case Keys.D1:
-                    SelectedShapeType = "Circle";
-                    return;
-                case Keys.D2:
-                    SelectedShapeType = "Square";
-                    return;
-                case Keys.D3:
-                    SelectedShapeType = "Triangle";
-                    return;
-                case Keys.Control | Keys.Z:
-                    e.SuppressKeyPress = true;
+                e.SuppressKeyPress = true;
 
-                    if (commandManager.Undo())
-                    {
-                        panel1.Invalidate();
-                    }
-                    return;
+                if (commandManager.Undo())
+                {
+                    panel1.Invalidate();
+                }
+                return;
             }
+
             Command command;
 
             if (e.KeyData == Keys.R)
@@ -118,6 +234,12 @@ namespace circles_on_the_form
             {
                 e.SuppressKeyPress = true;
                 command = template.Clone();
+            }
+            else if (ShapeList.TryGetValue(e.KeyData, out var shapeType))
+            {
+                e.SuppressKeyPress = true;
+                SelectedShapeType = shapeType;
+                return;
             }
             else
             {
@@ -190,7 +312,7 @@ namespace circles_on_the_form
 
             try
             {
-                storage.Load(dialog.FileName, factory);
+                storage.Load(dialog.FileName, ShapeFactory);
             }
             catch (Exception ex)
             {

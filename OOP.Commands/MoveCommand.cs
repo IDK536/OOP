@@ -2,25 +2,26 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
-using circles_on_the_form.Shape;
+using OOP.Core;
 
-namespace circles_on_the_form.Commands
+namespace OOP.DefaultCommands
 {
-    internal class ScaleCommand: Command
+    public class MoveCommand : Command
     {
-        private int scale; 
-            
-        private List<CShape> selections = new();
+        private int deltaX;
+        private int deltaY;
 
-        public ScaleCommand(int scale)
+        private List<CShape> selections = new();
+        public MoveCommand(int deltaX, int deltaY)
         {
-            this.scale = scale;
+            this.deltaX = deltaX;
+            this.deltaY = deltaY;
         }
 
-        private ScaleCommand(ScaleCommand command)
+        private MoveCommand(MoveCommand command)
         {
-            this.scale = command.scale;
+            this.deltaX = command.deltaX;
+            this.deltaY = command.deltaY;
         }
 
         public override bool Execute(Storage storage)
@@ -30,16 +31,13 @@ namespace circles_on_the_form.Commands
                 if (storage[i].IsSelected)
                 {
                     selections.Add(storage[i]);
-
-                    storage[i].Scale(scale);
-
+                    storage[i].Move(deltaX, deltaY);
                     if (!storage[i].InWindow(storage.bounds))
                     {
                         for (int j = 0; j < selections.Count; ++j)
                         {
-                            selections[j].Scale(-scale);
+                            selections[j].Move(-deltaX, -deltaY);
                         }
-
                         return false;
                     }
                 }
@@ -55,15 +53,17 @@ namespace circles_on_the_form.Commands
 
         public override void UnExecute()
         {
-            for (int i = 0;i < selections.Count; i++)
+            for (int i = 0; i < selections.Count; i++)
             {
-                selections[i].Scale(-scale);
+                selections[i].Move(-deltaX, -deltaY);
             }
         }
 
         public override Command Clone()
         {
-            return new ScaleCommand(this);
+            return new MoveCommand(this);
         }
     }
+
 }
+

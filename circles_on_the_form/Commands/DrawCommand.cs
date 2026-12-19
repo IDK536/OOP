@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using circles_on_the_form.Factory;
-using circles_on_the_form.Shape;
+using OOP.Core;
 
 namespace circles_on_the_form.Commands
 {
-    internal class DrawCommand: Command
+    public class DrawCommand: Command
     {
         private Storage? storage;
 

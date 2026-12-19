@@ -1,13 +1,14 @@
-﻿using circles_on_the_form.Shape;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using OOP.Core;
+using OOP.DefaultShapes;
 
-namespace circles_on_the_form.Commands
+namespace OOP.GroupCommand
 {
-    internal class UnGroupCommand: Command
+    public class UnGroupCommand: Command
     {
         private Storage? storage;
         private List<CShapeWithIndex> selections = new();

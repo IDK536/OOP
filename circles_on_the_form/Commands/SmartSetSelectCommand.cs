@@ -1,13 +1,13 @@
-﻿using circles_on_the_form.Shape;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using OOP.Core;
 
 namespace circles_on_the_form.Commands
 {
-    internal class SmartSetSelectCommand: Command
+    public class SmartSetSelectCommand: Command
     {
         private int x;
         private int y;

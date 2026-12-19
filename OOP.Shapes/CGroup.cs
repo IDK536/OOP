@@ -1,23 +1,33 @@
-﻿using circles_on_the_form.Factory;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using OOP.Core;
 
-namespace circles_on_the_form.Shape
+namespace OOP.DefaultShapes
 {
-    internal class CGroup: CShape
+    public class CGroup : CShape
     {
-        private List<CShape> shapes = new() ;
+        private List<CShape> shapes = new();
+
+        public CGroup() { }
+
+        private CGroup(CGroup group)
+        {
+            foreach (var shape in group.shapes)
+            {
+                shapes.Add(shape.Clone());
+            }
+        }
 
         public void Add(CShape shape)
         {
             shapes.Add(shape);
         }
 
-        
+
         public CShape this[int index] => shapes[index];
 
         public int GetCount() => shapes.Count;
@@ -34,7 +44,7 @@ namespace circles_on_the_form.Shape
             {
                 if (shapes[i].In(x, y)) return true;
             }
-            
+
             return false;
         }
 
@@ -97,13 +107,13 @@ namespace circles_on_the_form.Shape
         {
             writer.WriteLine("Group");
             writer.WriteLine(shapes.Count);
-            for (int i = 0;i < shapes.Count; ++i)
+            for (int i = 0; i < shapes.Count; ++i)
             {
                 shapes[i].Save(writer);
             }
         }
 
-        public override void Load(StreamReader reader, IShapefactory factory)
+        public override void Load(StreamReader reader, IShapeFactory factory)
         {
             string countLine = reader.ReadLine()!;
 
@@ -121,5 +131,9 @@ namespace circles_on_the_form.Shape
             }
         }
 
+        public override CShape Clone()
+        {
+            return new CGroup(this);
+        }
     }
 }

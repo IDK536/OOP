@@ -1,12 +1,12 @@
-﻿using circles_on_the_form.Factory;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using OOP.Core;
 
-namespace circles_on_the_form.Shape
+namespace OOP.DefaultShapes
 {
     internal class CSquare: CShape
     {
@@ -17,6 +17,14 @@ namespace circles_on_the_form.Shape
         {
             point.X = x;
             point.Y = y;
+            UpdatePoints();
+        }
+
+        private CSquare(CSquare square)
+        {
+            point = square.point;
+            width = square.width;
+            color = square.color;
             UpdatePoints();
         }
 
@@ -77,7 +85,7 @@ namespace circles_on_the_form.Shape
             writer.WriteLine($"{point.X} {point.Y} {width} {color.ToArgb()}");
         }
 
-        public override void Load(StreamReader reader, IShapefactory factory)
+        public override void Load(StreamReader reader, IShapeFactory factory)
         {
             string[] data = reader.ReadLine()!.Split();
             point.X = int.Parse(data[0]);
@@ -93,6 +101,11 @@ namespace circles_on_the_form.Shape
             points[1] = new Point(point.X + width / 2, point.Y - width / 2);
             points[2] = new Point(point.X + width / 2, point.Y + width / 2);
             points[3] = new Point(point.X - width / 2, point.Y + width / 2);
+        }
+
+        public override CShape Clone()
+        {
+            return new CSquare(this);
         }
 
     }

@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using circles_on_the_form.Shape;
+using OOP.Core;
 
 namespace circles_on_the_form.Commands
 {
-    internal class SetSelectCommand: Command
+    public class SetSelectCommand: Command
     {
         private int x;
         private int y;

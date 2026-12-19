@@ -3,17 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using circles_on_the_form.Shape;
+using OOP.Core;
 
-namespace circles_on_the_form.Factory
+namespace OOP.DefaultShapes
 {
-    internal class DefaultShapeFactory: IShapefactory
+    public class DefaultShapeFactory: IShapeFactory
     {
-        public override CShape CreateShape(string type)
-        {
-            return CreateShape(type, 0, 0);
-        }
-        public CShape CreateShape(string type, int x, int y)
+        public override CShape CreateShape(string type, int x, int y)
         {
             switch (type)
             {

@@ -8,4 +8,15 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\OOP.Core\OOP.Core.csproj" />
+    <ProjectReference Include="..\OOP.Shapes\OOP.DefaultShapes.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Commands\" />
+    <Folder Include="Factory\" />
+    <Folder Include="Shape\" />
+  </ItemGroup>
+
 </Project>

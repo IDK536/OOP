@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using circles_on_the_form.Shape;
+using OOP.Core;
 
-namespace circles_on_the_form.Commands
+
+namespace OOP.DefaultCommands
 {
-    internal class CompositeCommand: Command
+    public class CompositeCommand: Command
     {
         List<Command> commands = new List<Command>(); 
         public CompositeCommand(List<Command> commands)

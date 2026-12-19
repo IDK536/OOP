@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace circles_on_the_form.Shape
+namespace OOP.Core
 {
-    internal class CShapeWithIndex
+    public class CShapeWithIndex
     {
         public CShape shape { get; private set; }
         private int index;

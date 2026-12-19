@@ -1,12 +1,12 @@
-﻿using circles_on_the_form.Factory;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using OOP.Core;
 
-namespace circles_on_the_form.Shape
+namespace OOP.DefaultShapes
 {
     internal class CTriangle: CShape
     {
@@ -17,6 +17,14 @@ namespace circles_on_the_form.Shape
         {
             point.X = x;
             point.Y = y;
+            UpdatePoints();
+        }
+
+        private CTriangle(CTriangle triangle)
+        {
+            point = triangle.point;
+            radius = triangle.radius;
+            color = triangle.color;
             UpdatePoints();
         }
 
@@ -79,7 +87,7 @@ namespace circles_on_the_form.Shape
             writer.WriteLine($"{point.X} {point.Y} {radius} {color.ToArgb()}");
         }
 
-        public override void Load(StreamReader reader, IShapefactory factory)
+        public override void Load(StreamReader reader, IShapeFactory factory)
         {
             string[] data = reader.ReadLine()!.Split();
             point.X = int.Parse(data[0]);
@@ -103,6 +111,11 @@ namespace circles_on_the_form.Shape
             points[0] = new Point(point.X, point.Y - radius);
             points[1] = new Point(point.X - radius, point.Y + radius / 2);
             points[2] = new Point(point.X + radius, point.Y + radius / 2);
+        }
+
+        public override CShape Clone()
+        {
+            return new CTriangle(this);
         }
     }
 }

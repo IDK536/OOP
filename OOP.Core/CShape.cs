@@ -1,13 +1,12 @@
-﻿using circles_on_the_form.Factory;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace circles_on_the_form.Shape
+namespace OOP.Core
 {
-    abstract class CShape
+    abstract public class CShape
     {
         protected int penThickness = 1;
         protected Point point;
@@ -45,6 +44,8 @@ namespace circles_on_the_form.Shape
         abstract public void Scale(int scale);
 
         abstract public void Save(StreamWriter writer);
-        abstract public void Load(StreamReader reader, IShapefactory factory);
+        abstract public void Load(StreamReader reader, IShapeFactory factory);
+
+        abstract public CShape Clone();
     }
 }
