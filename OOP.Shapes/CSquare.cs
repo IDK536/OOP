@@ -84,7 +84,7 @@ namespace OOP.DefaultShapes
 
         public override void Save(StreamWriter writer)
         {
-            writer.WriteLine("Square");
+            writer.WriteLine(typeName);
             writer.WriteLine($"{point.X} {point.Y} {width} {color.ToArgb()}");
         }
 
