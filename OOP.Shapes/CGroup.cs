@@ -105,9 +105,23 @@ namespace OOP.DefaultShapes
             }
         }
 
+        public override bool InWindow(Rectangle bounds)
+        {
+            if (shapes.Count == 0)
+                return false;
+
+            for (int i = 0; i < shapes.Count; ++i)
+            {
+                if (!shapes[i].InWindow(bounds))
+                    return false;
+            }
+
+            return true;
+        }
+
         public override void Save(StreamWriter writer)
         {
-            writer.WriteLine("Group");
+            writer.WriteLine(typeName);
             writer.WriteLine(shapes.Count);
             for (int i = 0; i < shapes.Count; ++i)
             {

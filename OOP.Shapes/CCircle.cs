@@ -72,7 +72,7 @@ namespace OOP.DefaultShapes
 
         public override void Save(StreamWriter writer)
         {
-            writer.WriteLine("Circle");
+            writer.WriteLine(typeName);
             writer.WriteLine($"{point.X} {point.Y} {radius} {color.ToArgb()}");
         }
 

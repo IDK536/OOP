@@ -19,7 +19,7 @@ namespace OOP.Core
         {
             this.color = color;
         }
-        public bool InWindow(Rectangle bounds)
+        public virtual bool InWindow(Rectangle bounds)
         {
             Rectangle shapeBounds = GetBounds();
             if (shapeBounds.Width > 0 && shapeBounds.Height > 0 &&
