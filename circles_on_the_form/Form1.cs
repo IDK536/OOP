@@ -21,7 +21,6 @@ namespace circles_on_the_form
 
         private Dictionary<Keys, string> ShapeList = new Dictionary<Keys, string>();
         private IShapeFactory ShapeFactory;
-        //private Dictionary<CShape, IShapeFactory> ShapeFactoryList = new Dictionary<CShape, IShapeFactory>();
 
 
         public Form1()
@@ -76,7 +75,6 @@ namespace circles_on_the_form
                             if (Activator.CreateInstance(type) is IShapePlugin plugin)
                             {
                                 RegisterShapePlugin(plugin, compositeShapeFactory);
-                                //factory.RegisterShape(plugin.GetShapeType(), plugin.GetShapeCreator());
                             }
                         }
                     }
@@ -253,24 +251,10 @@ namespace circles_on_the_form
 
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            SelectedShapeType = "Circle";
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            SelectedShapeType = "Square";
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            SelectedShapeType = "Triangle";
-        }
 
         private void panel1_SizeChanged(object sender, EventArgs e)
         {
-            storage.UpdateRectangle(panel1.ClientRectangle);
+            storage?.UpdateRectangle(panel1.ClientRectangle);
         }
 
         private void saveAsToolStripMenuItem_Click(object sender, EventArgs e)
