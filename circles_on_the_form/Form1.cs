@@ -51,6 +51,7 @@ namespace circles_on_the_form
             storage = new Storage(panel1.ClientRectangle);
 
             storage.Changed += Storrage_Changed;
+            storage.SelectionChanged += Storage_SelectionChanged;
 
             RebuildTree();
         }
@@ -79,7 +80,7 @@ namespace circles_on_the_form
 
                 treeView1.ExpandAll();
 
-                treeView1.SelectedNode = FindSelectedNode(treeView1.Nodes);
+                //treeView1.SelectedNode = FindSelectedNode(treeView1.Nodes);
             }
             finally
             {
@@ -112,11 +113,11 @@ namespace circles_on_the_form
 
             node.Tag = shape;
 
-            if (shape.IsSelected)
-            {
-                node.BackColor = Color.LightBlue;
-                node.ForeColor = Color.Black;
-            }
+            //if (shape.IsSelected)
+            //{
+            //    node.BackColor = Color.LightBlue;
+            //    node.ForeColor = Color.Black;
+            //}
 
             foreach (CShape child in shape.GetChildren())
             {
@@ -154,7 +155,6 @@ namespace circles_on_the_form
                             if (Activator.CreateInstance(type) is IShapePlugin plugin)
                             {
                                 RegisterShapePlugin(plugin, compositeShapeFactory);
-                                //factory.RegisterShape(plugin.GetShapeType(), plugin.GetShapeCreator());
                             }
                         }
                     }
@@ -398,6 +398,36 @@ namespace circles_on_the_form
 
         }
 
+        private void treeView1_DrawNode(object sender, DrawTreeNodeEventArgs e)
+        {
+            if (e.Node == null)
+                return;
+
+            Color background = treeView1.BackColor;
+
+            if (e.Node.Tag is CShape shape && shape.IsSelected)
+            {
+                background = Color.LightBlue;
+            }
+
+            using SolidBrush brush = new SolidBrush(background);
+
+            e.Graphics.FillRectangle(brush, e.Bounds);
+
+            TextRenderer.DrawText(
+                e.Graphics,
+                e.Node.Text,
+                treeView1.Font,
+                e.Bounds,
+                Color.Black,
+                TextFormatFlags.VerticalCenter |
+                TextFormatFlags.NoPadding
+            );
+
+            treeView1.SelectedNode = FindSelectedNode(treeView1.Nodes);
+
+        }
+
         private void SelectTreeShape(TreeNode? node)
         {
             if (isUpdatingTree)
@@ -419,6 +449,21 @@ namespace circles_on_the_form
 
                 commandManager.Run(command, storage);
             }
+        }
+
+        private void Storage_SelectionChanged(object? sender, EventArgs e)
+        {
+            foreach (TreeNode node in treeView1.Nodes)
+            {
+                UpdateNodeSelection(node);
+            }
+
+            panel1.Invalidate();
+        }
+
+        private void UpdateNodeSelection(TreeNode? node)
+        {
+
         }
     }
 }

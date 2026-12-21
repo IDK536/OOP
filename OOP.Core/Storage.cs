@@ -7,6 +7,7 @@ namespace OOP.Core
         //private DefaultShapeFactory defaultFactory = new DefaultShapeFactory();
         private List<CShape> shapes = new List<CShape>();
         public event EventHandler? Changed;
+        public event EventHandler? SelectionChanged;
         public Rectangle bounds { get; private set; }
         public Storage(Rectangle bounds)
         {
@@ -76,6 +77,11 @@ namespace OOP.Core
         public void PushNotify()
         {
             Changed?.Invoke(this, EventArgs.Empty);
+        }
+
+        public void PushSelectionNotify()
+        {
+            SelectionChanged?.Invoke(this, EventArgs.Empty);
         }
 
         public void Add(CShape shape) => shapes.Add(shape);
