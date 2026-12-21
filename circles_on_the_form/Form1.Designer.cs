@@ -90,15 +90,16 @@
             // treeView1
             // 
             treeView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            treeView1.DrawMode = TreeViewDrawMode.OwnerDrawText;
+            treeView1.HideSelection = false;
             treeView1.Location = new Point(0, 36);
             treeView1.Margin = new Padding(3, 4, 3, 4);
             treeView1.Name = "treeView1";
             treeView1.Size = new Size(132, 361);
             treeView1.TabIndex = 5;
-            treeView1.DrawMode = TreeViewDrawMode.OwnerDrawText;
+            treeView1.DrawNode += treeView1_DrawNode;
             treeView1.AfterSelect += treeView1_AfterSelect;
             treeView1.NodeMouseClick += treeView1_NodeMouseClick;
-            treeView1.DrawNode += treeView1_DrawNode;
             // 
             // Form1
             // 

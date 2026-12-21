@@ -424,7 +424,7 @@ namespace circles_on_the_form
                 TextFormatFlags.NoPadding
             );
 
-            treeView1.SelectedNode = FindSelectedNode(treeView1.Nodes);
+            //treeView1.SelectedNode = FindSelectedNode(treeView1.Nodes);
 
         }
 
@@ -461,9 +461,19 @@ namespace circles_on_the_form
             panel1.Invalidate();
         }
 
-        private void UpdateNodeSelection(TreeNode? node)
+        private void UpdateNodeSelection(TreeNode node)
         {
+            if (node.Tag is CShape shape)
+            {
+                node.BackColor = shape.IsSelected
+                    ? Color.LightBlue
+                    : treeView1.BackColor;
+            }
 
+            foreach(TreeNode child in node.Nodes)
+            {
+                UpdateNodeSelection(child);
+            }
         }
     }
 }

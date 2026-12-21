@@ -18,10 +18,10 @@ namespace circles_on_the_form
             {
                 commands.Push(command);
 
-                storage.PushNotify();
+                Notify(command, storage);
             }
         }
-
+        
         public void Undo(Storage storage)
         {
             if (commands.Count > 0)
@@ -29,13 +29,28 @@ namespace circles_on_the_form
                 Command undoCommand = commands.Pop();
                 undoCommand.UnExecute();
 
-                storage.PushNotify();
+                Notify(undoCommand, storage);
             }
         }
 
         public void Clear()
         {
             commands.Clear();
+        }
+
+        private void Notify(Command command, Storage storage)
+        {
+            if (command is SetSelectCommand
+                or SmartSetSelectCommand
+                or SetSelectShapeCommand
+                or SmartSetSelectShapeCommand)
+            {
+                storage.PushSelectionNotify();
+            }
+            else
+            {
+                storage.PushNotify();
+            }
         }
     }
 }
