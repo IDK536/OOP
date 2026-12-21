@@ -26,12 +26,12 @@ namespace circles_on_the_form.Commands
         {
             isSel = shape.IsSelected;
 
-            for (int i = 0; i < storage.GetCount(); i++)
+            foreach (CShape shape in storage.GetRecursionShapes())
             {
-                if (storage[i].IsSelected && storage[i] != shape)
+                if (shape.IsSelected && shape != this.shape)
                 {
-                    unselections.Add(storage[i]);
-                    storage[i].IsSelected = false;
+                    unselections.Add(shape);
+                    shape.IsSelected = false;
                 }
             }
 

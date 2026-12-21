@@ -89,24 +89,6 @@ namespace circles_on_the_form
             }
         }
 
-        private TreeNode? FindSelectedNode(TreeNodeCollection nodes)
-        {
-            foreach (TreeNode node in nodes)
-            {
-                if (node.Tag is CShape shape && shape.IsSelected)
-                {
-                    return node;
-                }
-                TreeNode? selectedChild = FindSelectedNode(node.Nodes);
-                if (selectedChild != null)
-                {
-                    return selectedChild;
-                }
-            }
-
-            return null;
-        }
-
         private TreeNode CreateShapeNode(CShape shape)
         {
             TreeNode node = new TreeNode(shape.TypeName);

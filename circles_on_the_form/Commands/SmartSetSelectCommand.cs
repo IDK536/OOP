@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using OOP.Core;
+using OOP.DefaultShapes;
 
 namespace circles_on_the_form.Commands
 {
@@ -39,6 +40,8 @@ namespace circles_on_the_form.Commands
                     selections.Add(storage[i]);
                     storage[i].IsSelected = true;
                 }
+
+                RecursionUnselect(storage[i]);
             }
 
             if (selections.Count > 0 || unselections.Count > 0)
@@ -63,6 +66,20 @@ namespace circles_on_the_form.Commands
         public override Command Clone()
         {
             return new SmartSetSelectCommand(this);
+        }
+
+        private void RecursionUnselect(CShape shape)
+        {
+            foreach (CShape child in shape.GetChildren())
+            {
+                if (child.IsSelected)
+                {
+                    unselections.Add(child);
+                    child.IsSelected = false;
+                }
+
+                RecursionUnselect(child);
+            }
         }
     }
 }

@@ -12,7 +12,7 @@ namespace circles_on_the_form.Commands
         private Storage? storage;
 
         private CShape? shape;
-        List<CShape> selections = new List<CShape>();
+        List<CShape> unselections = new List<CShape>();
         public DrawCommand(CShape shape)
         {
             this.shape = shape;
@@ -27,12 +27,12 @@ namespace circles_on_the_form.Commands
                 return false;
             }
 
-            for (int i = 0; i < storage.GetCount(); ++i)
+            foreach (CShape shape in storage.GetRecursionShapes())
             {
-                if (storage[i].IsSelected)
+                if (shape.IsSelected && shape != this.shape)
                 {
-                    storage[i].IsSelected = false;
-                    selections.Add(storage[i]);
+                    unselections.Add(shape);
+                    shape.IsSelected = false;
                 }
             }
 
@@ -46,9 +46,9 @@ namespace circles_on_the_form.Commands
         public override void UnExecute()
         {
             storage!.Remove(shape!);
-            for (int i = 0; i < selections.Count; ++i)
+            for (int i = 0; i < unselections.Count; ++i)
             {
-                selections[i].IsSelected = true;
+                unselections[i].IsSelected = true;
             }
         }
 
