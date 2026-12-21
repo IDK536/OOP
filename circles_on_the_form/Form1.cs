@@ -52,17 +52,17 @@ namespace circles_on_the_form
 
             storage.Changed += Storrage_Changed;
 
-            RebuidTree();
+            RebuildTree();
         }
 
         private void Storrage_Changed(object? sender, EventArgs e)
         {
-            RebuidTree();
+            RebuildTree();
 
             panel1.Invalidate();
         }
 
-        private void RebuidTree()
+        private void RebuildTree()
         {
             isUpdatingTree = true;
 
@@ -380,12 +380,32 @@ namespace circles_on_the_form
 
         private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
         {
+            if (e.Action == TreeViewAction.ByKeyboard)
+                SelectTreeShape(e.Node);
+        }
+
+        private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            if (e.Button != MouseButtons.Left)
+                return;
+
+            var hit = treeView1.HitTest(e.Location);
+            if ((hit.Location & (TreeViewHitTestLocations.Label |
+                                 TreeViewHitTestLocations.Image)) == 0)
+                return;
+
+            SelectTreeShape(e.Node);
+
+        }
+
+        private void SelectTreeShape(TreeNode? node)
+        {
             if (isUpdatingTree)
             {
                 return;
             }
             bool isCtrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
-            if (e.Node?.Tag is CShape shape)
+            if (node?.Tag is CShape shape)
             {
                 Command command;
                 if (isCtrl)
@@ -399,13 +419,6 @@ namespace circles_on_the_form
 
                 commandManager.Run(command, storage);
             }
-
-        }
-
-        private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
-        {
-            RebuidTree();
-
         }
     }
 }
