@@ -10,7 +10,9 @@ namespace OOP.DefaultShapes
 {
     public class CGroup : CShape
     {
-        public const string typeName = "Group";
+        internal const string typeName = "Group";
+
+        override public string TypeName => typeName;
 
         private List<CShape> shapes = new();
 
@@ -144,6 +146,14 @@ namespace OOP.DefaultShapes
 
                 shape.Load(reader, factory);
                 shapes.Add(shape);
+            }
+        }
+
+        public override IEnumerable<CShape> GetChildren()
+        {
+            foreach (var shape in shapes)
+            {
+                yield return shape;
             }
         }
 

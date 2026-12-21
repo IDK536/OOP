@@ -6,6 +6,7 @@ namespace OOP.Core
     {
         //private DefaultShapeFactory defaultFactory = new DefaultShapeFactory();
         private List<CShape> shapes = new List<CShape>();
+        public event EventHandler? Changed;
         public Rectangle bounds { get; private set; }
         public Storage(Rectangle bounds)
         {
@@ -34,7 +35,7 @@ namespace OOP.Core
             List<CShape> loaded = new List<CShape>();
 
             for (int i = 0; i < count; ++i)
-            { 
+            {
                 string type = reader.ReadLine()!;
 
                 CShape shape = factory.CreateShape(type)!;
@@ -72,11 +73,40 @@ namespace OOP.Core
             return false;
         }
 
+        public void PushNotify()
+        {
+            Changed?.Invoke(this, EventArgs.Empty);
+        }
+
         public void Add(CShape shape) => shapes.Add(shape);
         public void Insert(int index, CShape shape) => shapes.Insert(index, shape);
         public int GetCount() => shapes.Count;
         public void Remove(CShape shape) => shapes.Remove(shape);
         public CShape this[int index] => shapes[index];
 
+        public IEnumerable<CShape> GetRecursionShapes()
+        {
+            foreach (var shape in shapes)
+            {
+                foreach (var child in RecursionShapes(shape))
+                {
+                    yield return child;
+                }
+            }
+        }
+
+        private static IEnumerable<CShape> RecursionShapes(CShape shape)
+        {
+            yield return shape;
+
+            foreach (var child in shape.GetChildren())
+            {
+                foreach (var grandChild in RecursionShapes(child))
+                {
+                    yield return grandChild;
+                }
+            }
+
+        }
     }
 }

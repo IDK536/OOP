@@ -14,7 +14,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Commands\" />
     <Folder Include="Factory\" />
     <Folder Include="Shape\" />
   </ItemGroup>

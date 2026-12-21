@@ -17,6 +17,8 @@ namespace circles_on_the_form
         private Storage storage;
         private CommandManager commandManager;
 
+        private bool isUpdatingTree = false;
+
         private Dictionary<Keys, Command> CommandList = new Dictionary<Keys, Command>();
 
         private Dictionary<Keys, string> ShapeList = new Dictionary<Keys, string>();
@@ -27,8 +29,6 @@ namespace circles_on_the_form
         public Form1()
         {
             commandManager = new CommandManager();
-
-
 
             InitializeComponent();
 
@@ -49,7 +49,85 @@ namespace circles_on_the_form
             }
 
             storage = new Storage(panel1.ClientRectangle);
+
+            storage.Changed += Storrage_Changed;
+
+            RebuidTree();
         }
+
+        private void Storrage_Changed(object? sender, EventArgs e)
+        {
+            RebuidTree();
+
+            panel1.Invalidate();
+        }
+
+        private void RebuidTree()
+        {
+            isUpdatingTree = true;
+
+            treeView1.BeginUpdate();
+
+            try
+            {
+                treeView1.Nodes.Clear();
+                for (int i = 0; i < storage.GetCount(); ++i)
+                {
+                    TreeNode node = CreateShapeNode(storage[i]);
+                    treeView1.Nodes.Add(node);
+                }
+
+                treeView1.ExpandAll();
+
+                treeView1.SelectedNode = FindSelectedNode(treeView1.Nodes);
+            }
+            finally
+            {
+                treeView1.EndUpdate();
+                isUpdatingTree = false;
+            }
+        }
+
+        private TreeNode? FindSelectedNode(TreeNodeCollection nodes)
+        {
+            foreach (TreeNode node in nodes)
+            {
+                if (node.Tag is CShape shape && shape.IsSelected)
+                {
+                    return node;
+                }
+                TreeNode? selectedChild = FindSelectedNode(node.Nodes);
+                if (selectedChild != null)
+                {
+                    return selectedChild;
+                }
+            }
+
+            return null;
+        }
+
+        private TreeNode CreateShapeNode(CShape shape)
+        {
+            TreeNode node = new TreeNode(shape.TypeName);
+
+            node.Tag = shape;
+
+            if (shape.IsSelected)
+            {
+                node.BackColor = Color.LightBlue;
+                node.ForeColor = Color.Black;
+            }
+
+            foreach (CShape child in shape.GetChildren())
+            {
+                TreeNode childNode = CreateShapeNode(child);
+                node.Nodes.Add(childNode);
+            }
+
+            return node;
+        }
+
+        //
 
         private void LoadPlugins(CompositeShapeFactory compositeShapeFactory)
         {
@@ -85,6 +163,7 @@ namespace circles_on_the_form
 
             ShapeFactory = compositeShapeFactory;
         }
+
         private void RegisterCommandPlugin(ICommandPlugin plugin)
         {
             ToolStripMenuItem pluginMenu = new ToolStripMenuItem(plugin.GetCommandPluginName());
@@ -105,10 +184,7 @@ namespace circles_on_the_form
                     ToolStripMenuItem commandItem = new ToolStripMenuItem(entry.Title);
                     commandItem.Click += (sender, e) =>
                     {
-                        if (commandManager.Run(entry.Template.Clone(), storage))
-                        {
-                            panel1.Invalidate();
-                        }
+                        commandManager.Run(entry.Template.Clone(), storage);
                     };
 
                     pluginMenu.DropDownItems.Add(commandItem);
@@ -195,10 +271,7 @@ namespace circles_on_the_form
                     command = new DrawCommand(shape);
                 }
 
-                if (commandManager.Run(command, storage))
-                {
-                    panel1.Invalidate();
-                }
+                commandManager.Run(command, storage);
             }
 
         }
@@ -209,10 +282,8 @@ namespace circles_on_the_form
             {
                 e.SuppressKeyPress = true;
 
-                if (commandManager.Undo())
-                {
-                    panel1.Invalidate();
-                }
+                commandManager.Undo(storage);
+
                 return;
             }
 
@@ -246,31 +317,13 @@ namespace circles_on_the_form
                 return;
             }
 
-            if (commandManager.Run(command, storage))
-            {
-                panel1.Invalidate();
-            }
+            commandManager.Run(command, storage);
 
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            SelectedShapeType = "Circle";
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            SelectedShapeType = "Square";
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            SelectedShapeType = "Triangle";
         }
 
         private void panel1_SizeChanged(object sender, EventArgs e)
         {
-            storage.UpdateRectangle(panel1.ClientRectangle);
+            storage?.UpdateRectangle(panel1.ClientRectangle);
         }
 
         private void saveAsToolStripMenuItem_Click(object sender, EventArgs e)
@@ -322,7 +375,37 @@ namespace circles_on_the_form
             }
 
             commandManager.Clear();
-            panel1.Invalidate();
+            storage.PushNotify();
+        }
+
+        private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
+        {
+            bool isCtrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
+            if (e.Node?.Tag is CShape shape)
+            {
+                Command command;
+                if (isCtrl)
+                {
+                    command = new SetSelectShapeCommand(shape);
+                }
+                else
+                {
+                    command = new SmartSetSelectShapeCommand(shape);
+                }
+
+                commandManager.Run(command, storage);
+            }
+
+        }
+
+        private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
+        {
+            if (isUpdatingTree)
+            {
+                return;
+            }
+            RebuidTree();
+
         }
     }
 }

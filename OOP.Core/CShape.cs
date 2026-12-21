@@ -9,6 +9,8 @@ namespace OOP.Core
 {
     abstract public class CShape
     {
+        abstract public string TypeName { get; }
+
         protected int penThickness = 1;
         protected Point point;
         public Color color { get; protected set; } = Color.Black;
@@ -47,6 +49,10 @@ namespace OOP.Core
         abstract public void Save(StreamWriter writer);
         abstract public void Load(StreamReader reader, IShapeFactory factory);
 
+        public virtual IEnumerable<CShape> GetChildren()
+        {
+            return Enumerable.Empty<CShape>();
+        }
         abstract public CShape Clone();
     }
 }

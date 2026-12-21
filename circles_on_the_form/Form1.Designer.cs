@@ -35,6 +35,7 @@
             saveAsToolStripMenuItem = new ToolStripMenuItem();
             loadAsToolStripMenuItem = new ToolStripMenuItem();
             bindingSource1 = new BindingSource(components);
+            treeView1 = new TreeView();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)bindingSource1).BeginInit();
             SuspendLayout();
@@ -44,10 +45,10 @@
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = SystemColors.Control;
             panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Location = new Point(12, 27);
+            panel1.Location = new Point(122, 27);
             panel1.MinimumSize = new Size(200, 200);
             panel1.Name = "panel1";
-            panel1.Size = new Size(676, 272);
+            panel1.Size = new Size(566, 272);
             panel1.TabIndex = 0;
             panel1.SizeChanged += panel1_SizeChanged;
             panel1.Paint += Panel1_Paint;
@@ -84,11 +85,23 @@
             loadAsToolStripMenuItem.Text = "Load as...";
             loadAsToolStripMenuItem.Click += loadAsToolStripMenuItem_Click;
             // 
+            // treeView1
+            // 
+            treeView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            treeView1.HideSelection = false;
+            treeView1.Location = new Point(0, 27);
+            treeView1.Name = "treeView1";
+            treeView1.Size = new Size(116, 272);
+            treeView1.TabIndex = 5;
+            treeView1.AfterSelect += treeView1_AfterSelect;
+            treeView1.NodeMouseClick += treeView1_NodeMouseClick;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(700, 311);
+            Controls.Add(treeView1);
             Controls.Add(panel1);
             Controls.Add(menuStrip1);
             KeyPreview = true;
@@ -113,5 +126,6 @@
         private ToolStripMenuItem saveAsToolStripMenuItem;
         private ToolStripMenuItem loadAsToolStripMenuItem;
         private BindingSource bindingSource1;
+        private TreeView treeView1;
     }
 }

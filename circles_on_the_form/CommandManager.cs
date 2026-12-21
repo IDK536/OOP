@@ -12,27 +12,25 @@ namespace circles_on_the_form
     {
         private Stack<Command> commands = new Stack<Command>();
 
-        public bool Run(Command command, Storage storage)
+        public void Run(Command command, Storage storage)
         {
             if (command.Execute(storage))
             {
                 commands.Push(command);
-                return true;
-            }
 
-            return false;
+                storage.PushNotify();
+            }
         }
 
-        public bool Undo()
+        public void Undo(Storage storage)
         {
             if (commands.Count > 0)
             {
                 Command undoCommand = commands.Pop();
                 undoCommand.UnExecute();
-                return true;
-            }
 
-            return false;
+                storage.PushNotify();
+            }
         }
 
         public void Clear()
