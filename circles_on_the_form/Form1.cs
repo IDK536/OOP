@@ -380,6 +380,10 @@ namespace circles_on_the_form
 
         private void treeView1_AfterSelect(object sender, TreeViewEventArgs e)
         {
+            if (isUpdatingTree)
+            {
+                return;
+            }
             bool isCtrl = (Control.ModifierKeys & Keys.Control) == Keys.Control;
             if (e.Node?.Tag is CShape shape)
             {
@@ -400,10 +404,6 @@ namespace circles_on_the_form
 
         private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
-            if (isUpdatingTree)
-            {
-                return;
-            }
             RebuidTree();
 
         }

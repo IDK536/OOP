@@ -10,7 +10,6 @@ namespace circles_on_the_form.Commands
     public class SetSelectShapeCommand: Command
     {
         private CShape shape;
-        private List<CShape> unselections = new();
         private bool isSel = false;
 
         public SetSelectShapeCommand(CShape shape)
@@ -26,19 +25,11 @@ namespace circles_on_the_form.Commands
         public override bool Execute(Storage storage)
         {
             isSel = shape.IsSelected;
-            for (int i = 0; i < storage.GetCount(); ++i)
-            {
-                if (storage[i].IsSelected)
-                {
-                    unselections.Add(storage[i]);
-                    storage[i].IsSelected = false;
-                }
-            }
 
             shape .IsSelected = true;
 
 
-            if (unselections.Count > 0 || !isSel)
+            if (!isSel)
             {
                 return true;
             }
@@ -48,11 +39,6 @@ namespace circles_on_the_form.Commands
 
         public override void UnExecute()
         {
-            for (int i = 0; i < unselections.Count; ++i)
-            {
-                unselections[i].IsSelected = true;
-            }
-
             shape.IsSelected = isSel;
         }
 
