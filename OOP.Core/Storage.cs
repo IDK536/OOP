@@ -4,11 +4,18 @@ namespace OOP.Core
 {
     public class Storage
     {
-        //private DefaultShapeFactory defaultFactory = new DefaultShapeFactory();
         private List<CShape> shapes = new List<CShape>();
+        private List<CArrow> arrows = new List<CArrow>();
+
         public event EventHandler? Changed;
         public event EventHandler? SelectionChanged;
+
         public Rectangle bounds { get; private set; }
+
+        public CShape? ArrowSource { get; private set; }
+        public CShape? ArrowTarget { get; private set; }
+
+
         public Storage(Rectangle bounds)
         {
             this.bounds = bounds;
@@ -20,9 +27,14 @@ namespace OOP.Core
 
         public void Show(Graphics g)
         {
-            for (int i = 0; i < shapes.Count; i++)
+            foreach (CShape shape in shapes)
             {
-                shapes[i].Draw(g);
+                shape.Draw(g);
+            }
+
+            foreach (CArrow arrow in arrows)
+            {
+                arrow.Draw(g);
             }
         }
 
@@ -84,8 +96,53 @@ namespace OOP.Core
             SelectionChanged?.Invoke(this, EventArgs.Empty);
         }
 
+        public CShape? FindShape(int x, int y)
+        {
+            for (int i = shapes.Count - 1; i >= 0; i--)
+            {
+                if (shapes[i].In(x, y))
+                {
+                    return shapes[i];
+                }
+            }
+
+            return null;
+        }
+
+        public CArrow? FindArrow(CShape source, CShape target)
+        {
+            foreach (CArrow arrow in arrows)
+            {
+                if (arrow.Source == source && arrow.Target == target)
+                {
+                    return arrow;
+                }
+            }
+
+            return null;
+        }
+
+        public bool CreateArrow(CShape shape)
+        {
+            if (ArrowSource == null)
+            {
+                ArrowSource = shape;
+                return false;
+            }
+            
+            ArrowTarget = shape;
+            return true;
+        }
+
+        public void ClearShapesToArrow()
+        {
+            ArrowSource = null;
+            ArrowTarget = null;
+        }
+
         public void Add(CShape shape) => shapes.Add(shape);
         public void Insert(int index, CShape shape) => shapes.Insert(index, shape);
+        public int IndexOf(CShape shape) => shapes.IndexOf(shape);
         public int GetCount() => shapes.Count;
         public void Remove(CShape shape) => shapes.Remove(shape);
         public CShape this[int index] => shapes[index];
@@ -114,5 +171,22 @@ namespace OOP.Core
             }
 
         }
+
+        public void Add(CArrow arrow)
+        {
+            foreach (CArrow thisArrow in arrows)
+            {
+                if (thisArrow.Source == arrow.Source ||
+                    thisArrow.Target == arrow.Target)
+                {
+                    throw new InvalidOperationException("Стрелка уже существует");
+                }
+            }
+
+            arrows.Add(arrow);
+        }
+        public void Insert(int index, CArrow arrow) => arrows.Insert(index, arrow);
+        public int IndexOf(CArrow arrow) => arrows.IndexOf(arrow);
+        public void Remove(CArrow arrow) => arrows.Remove(arrow);
     }
 }

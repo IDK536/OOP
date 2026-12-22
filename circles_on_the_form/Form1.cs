@@ -2,6 +2,9 @@ using circles_on_the_form.Commands;
 using OOP.Core;
 using System.IO;
 using System.Reflection;
+using circles_on_the_form.Commands.Arrow;
+using circles_on_the_form.Commands.TreeNode;
+
 
 namespace circles_on_the_form
 {
@@ -218,6 +221,36 @@ namespace circles_on_the_form
             shapesMenu.DropDownItems.Add(pluginMenu);
         }
 
+        private void SelectArrowShape(CShape shape)
+        {
+            if (!storage.CreateArrow(shape)) return;
+            
+
+            CArrow? arrow = storage.FindArrow(storage.ArrowSource!, shape);
+            try
+            {
+                Command command;
+
+                if (arrow == null)
+                {
+                    command = new AddArrowCommand();
+                }
+                else
+                {
+                    command = new DeleteArrowCommand(arrow);
+                }
+
+                commandManager.Run(command, storage);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Ошибка загрузки плагинов",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+            storage.ClearShapesToArrow();
+        }
+
         private void Panel1_Paint(object sender, PaintEventArgs e)
         {
             storage.Show(e.Graphics);
@@ -225,6 +258,18 @@ namespace circles_on_the_form
 
         private void Panel1_MouseDown(object sender, MouseEventArgs e)
         {
+            if (e.Button == MouseButtons.Right)
+            {
+                CShape? shape = storage.FindShape(e.X, e.Y);
+
+                if (shape != null)
+                {
+                    SelectArrowShape(shape);
+                }
+
+                return;
+            }
+
             if (SelectedShapeType is null)
                 return;
 
@@ -282,6 +327,11 @@ namespace circles_on_the_form
                 }
 
                 command = new SetColorCommand(dialog.Color);
+            }
+            else if (e.KeyCode == Keys.Escape && storage.ArrowSource != null)
+            {
+                storage.ClearShapesToArrow();
+                return;
             }
             else if (CommandList.TryGetValue(e.KeyData, out var template))
             {
@@ -368,15 +418,24 @@ namespace circles_on_the_form
 
         private void treeView1_NodeMouseClick(object sender, TreeNodeMouseClickEventArgs e)
         {
-            if (e.Button != MouseButtons.Left)
-                return;
-
-            var hit = treeView1.HitTest(e.Location);
+            TreeViewHitTestInfo hit = treeView1.HitTest(e.Location);
             if ((hit.Location & (TreeViewHitTestLocations.Label |
                                  TreeViewHitTestLocations.Image)) == 0)
                 return;
 
-            SelectTreeShape(e.Node);
+            if (e.Button == MouseButtons.Left)
+            {
+                SelectTreeShape(e.Node);
+            }
+            else if (e.Button == MouseButtons.Right)
+            {
+                if (e.Node?.Tag is CShape shape)
+                {
+                    SelectArrowShape(shape);
+                }
+            }
+
+
 
         }
 

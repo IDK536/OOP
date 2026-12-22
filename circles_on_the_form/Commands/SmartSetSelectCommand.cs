@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using OOP.Core;
-using OOP.DefaultShapes;
 
 namespace circles_on_the_form.Commands
 {
@@ -27,21 +26,24 @@ namespace circles_on_the_form.Commands
         }
         public override bool Execute(Storage storage)
         {
-
             for (int i = 0; i < storage.GetCount(); i++)
             {
-                if (!storage[i].In(x, y) && storage[i].IsSelected)
+                CShape shape = storage[i];
+
+                bool isInside = shape.In(x, y);
+
+                if (!isInside && shape.IsSelected)
                 {
                     unselections.Add(storage[i]);
-                    storage[i].IsSelected = false;
+                    shape.IsSelected = false;
                 }
-                else if (storage[i].In(x, y) && !storage[i].IsSelected)
+                else if (isInside && !shape.IsSelected)
                 {
-                    selections.Add(storage[i]);
-                    storage[i].IsSelected = true;
+                    selections.Add(shape);
+                    shape.IsSelected = true;
                 }
 
-                RecursionUnselect(storage[i]);
+                RecursionUnselect(shape);
             }
 
             if (selections.Count > 0 || unselections.Count > 0)

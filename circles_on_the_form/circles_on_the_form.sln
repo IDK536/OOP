@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OOP.DefaultCommands", "..\O
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OOP.GroupCommand", "..\OOP.GroupCommand\OOP.GroupCommand.csproj", "{46ABDBBA-78A6-4CF0-861C-FA84AD891DD6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OOP.ArrowCommandPlugin", "..\ArrowCommandPlugin\OOP.ArrowCommandPlugin.csproj", "{F2ED393D-CA1F-4F59-848C-B236DFFD36F2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{46ABDBBA-78A6-4CF0-861C-FA84AD891DD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{46ABDBBA-78A6-4CF0-861C-FA84AD891DD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{46ABDBBA-78A6-4CF0-861C-FA84AD891DD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F2ED393D-CA1F-4F59-848C-B236DFFD36F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F2ED393D-CA1F-4F59-848C-B236DFFD36F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F2ED393D-CA1F-4F59-848C-B236DFFD36F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F2ED393D-CA1F-4F59-848C-B236DFFD36F2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

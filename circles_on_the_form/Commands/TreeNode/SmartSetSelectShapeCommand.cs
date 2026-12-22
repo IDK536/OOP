@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using OOP.Core;
 
-namespace circles_on_the_form.Commands
+namespace circles_on_the_form.Commands.TreeNode
 {
     public class SmartSetSelectShapeCommand: Command
     {
@@ -20,7 +20,7 @@ namespace circles_on_the_form.Commands
         }
         private SmartSetSelectShapeCommand(SmartSetSelectShapeCommand command)
         {
-            this.shape = command.shape;
+            shape = command.shape;
         }
         public override bool Execute(Storage storage)
         {
