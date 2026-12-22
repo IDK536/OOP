@@ -16,7 +16,7 @@ namespace OOP.Core
             if (source == null) throw new ArgumentNullException("Начальная фигура не существует");
             if (target == null) throw new ArgumentNullException("Конечная фигура не существует");
 
-            if (source == target) throw new ArgumentNullException("Нельзя соединить фигуру саму с собой.");
+            if (source == target) throw new ArgumentException("Нельзя соединить фигуру саму с собой.");
 
             Source = source;
             Target = target;

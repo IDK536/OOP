@@ -18,8 +18,7 @@ namespace circles_on_the_form.Commands.Arrow
         {
             this.storage = storage;
 
-            CArrow arrow = new CArrow(storage.ArrowSource, storage.ArrowTarget);
-            this.arrow = arrow;
+            arrow = new CArrow(storage.ArrowSource, storage.ArrowTarget);
 
             storage.Add(arrow);
 

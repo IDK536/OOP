@@ -122,7 +122,7 @@ namespace OOP.Core
             return null;
         }
 
-        public bool CreateArrow(CShape shape)
+        public bool SetArrowEndpoint(CShape shape)
         {
             if (ArrowSource == null)
             {
@@ -176,7 +176,7 @@ namespace OOP.Core
         {
             foreach (CArrow thisArrow in arrows)
             {
-                if (thisArrow.Source == arrow.Source ||
+                if (thisArrow.Source == arrow.Source &&
                     thisArrow.Target == arrow.Target)
                 {
                     throw new InvalidOperationException("Стрелка уже существует");

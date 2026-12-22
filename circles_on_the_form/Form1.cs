@@ -223,12 +223,13 @@ namespace circles_on_the_form
 
         private void SelectArrowShape(CShape shape)
         {
-            if (!storage.CreateArrow(shape)) return;
+            if (!storage.SetArrowEndpoint(shape)) return;
             
 
-            CArrow? arrow = storage.FindArrow(storage.ArrowSource!, shape);
             try
             {
+                CArrow? arrow = storage.FindArrow(storage.ArrowSource!, shape);
+
                 Command command;
 
                 if (arrow == null)
@@ -244,11 +245,14 @@ namespace circles_on_the_form
             }
             catch (Exception ex)
             {
-                MessageBox.Show(this, ex.Message, "Ошибка загрузки плагинов",
+                MessageBox.Show(this, ex.Message, "Ошибка взаимодействия со стрелкой",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            finally
+            {
+                storage.ClearShapesToArrow();
 
-            storage.ClearShapesToArrow();
+            }
         }
 
         private void Panel1_Paint(object sender, PaintEventArgs e)
