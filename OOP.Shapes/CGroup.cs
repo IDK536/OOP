@@ -46,7 +46,10 @@ namespace OOP.DefaultShapes
 
         public void Remove(CShape shape)
         {
-            shapes.Remove(shape);
+            if (shapes.Remove(shape))
+            {
+                shape.Parent = null;
+            }
         }
 
         public override bool In(int x, int y)

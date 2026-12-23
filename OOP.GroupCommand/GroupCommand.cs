@@ -18,43 +18,52 @@ namespace OOP.GroupCommand
         {
             this.storage = storage;
 
-            CGroup group = new CGroup();
             for (int i = 0; i < storage.GetCount(); ++i)
-            { 
+            {
                 if (storage[i].IsSelected)
                 {
-                    storage[i].IsSelected = false;
-                    group.Add(storage[i]);
-
                     selections.Add(new CShapeWithIndex(storage[i], i));
-
-                    storage.Remove(storage[i]);
-
-                    --i;
                 }
             }
-            this.selection = group;
-            group.IsSelected = true;
-            storage.Add(group);
-
-            if (group.GetCount() > 1)
+            
+            if (selections.Count < 2)
             {
-                return true;
+                return false;
             }
 
-            UnExecute();
+            selection = new CGroup();
 
-            return false;
+            foreach (CShapeWithIndex shapeWithI in selections)
+            {
+                CShape shape = shapeWithI.shape;
+
+                storage.Remove(shape);
+
+                shape.IsSelected = false;
+
+                selection.Add(shape);
+            }
+
+            selection.IsSelected = true;
+
+            storage.Add(selection);
+
+            return true;
         }
 
         public override void UnExecute()
         {
             storage!.Remove(selection!);
 
-            for (int i = selections.Count - 1; i >= 0; --i)
+            foreach (var selec in selections)
             {
-                selection![i].IsSelected = true;
-                selections[i].InsertIn(storage!);
+                CShape shape = selec.shape;
+
+                selection!.Remove(shape);
+
+                shape.IsSelected = true;
+
+                selec.InsertIn(storage);
             }
         }
 
