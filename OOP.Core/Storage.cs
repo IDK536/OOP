@@ -147,7 +147,13 @@ namespace OOP.Core
         public void Insert(int index, CShape shape) => shapes.Insert(index, shape);
         public int IndexOf(CShape shape) => shapes.IndexOf(shape);
         public int GetCount() => shapes.Count;
-        public void Remove(CShape shape) => shapes.Remove(shape);
+        public void Remove(CShape shape)
+        {
+            if (shapes.Remove(shape))
+            {
+                shape.Parent = null;
+            }
+        }
         public CShape this[int index] => shapes[index];
 
         public IEnumerable<CShape> GetRecursionShapes()

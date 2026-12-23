@@ -22,13 +22,20 @@ namespace OOP.DefaultShapes
         {
             foreach (var shape in group.shapes)
             {
-                shapes.Add(shape.Clone());
+                Add(shape.Clone());
             }
         }
 
         public void Add(CShape shape)
         {
+            if (shape.Parent != null)
+            {
+                throw new Exception(
+                    "Фигура уже находится в группе.");
+            }
+
             shapes.Add(shape);
+            shape.Parent = this;
         }
 
 
@@ -145,7 +152,7 @@ namespace OOP.DefaultShapes
                 CShape shape = factory.CreateShape(type);
 
                 shape.Load(reader, factory);
-                shapes.Add(shape);
+                Add(shape);
             }
         }
 

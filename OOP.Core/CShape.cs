@@ -11,6 +11,8 @@ namespace OOP.Core
     {
         abstract public string TypeName { get; }
 
+        public CShape? Parent;
+
         protected int penThickness = 1;
         protected Point point;
         public Color color { get; protected set; } = Color.Black;
@@ -18,7 +20,17 @@ namespace OOP.Core
         public bool IsSelected { get; set; } = false;
 
         public event Action<MoveContext>? MoveRequested;
+        public CShape GetTopLevelOwner()
+        {
+            CShape current = this;
 
+            while (current.Parent != null)
+            {
+                current = current.Parent;
+            }
+
+            return current;
+        }
         internal void NotifyMoveRequested(MoveContext context)
         {
             MoveRequested?.Invoke(context);

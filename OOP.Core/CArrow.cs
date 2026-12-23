@@ -24,8 +24,16 @@ namespace OOP.Core
 
         public void Draw(Graphics g)
         {
-            Point start = GetCenter(Source);
-            Point end = GetCenter(Target);
+            CShape source = Source.GetTopLevelOwner();
+            CShape target = Target.GetTopLevelOwner();
+
+            if (source == target)
+            {
+                return;
+            }
+
+            Point start = GetCenter(source);
+            Point end = GetCenter(target);
 
             if (start == end)
             {
@@ -51,7 +59,7 @@ namespace OOP.Core
 
         private void OnSourceMove(MoveContext context)
         {
-            context.Include(Target);
+            context.Include(Target.GetTopLevelOwner());
         }
 
         private Point GetCenter(CShape shape)
