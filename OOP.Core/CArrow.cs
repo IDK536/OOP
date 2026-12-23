@@ -39,6 +39,21 @@ namespace OOP.Core
             g.DrawLine(pen, start, end);
         }
 
+        internal void Subscribe()
+        {
+            Source.MoveRequested += OnSourceMove;
+        }
+
+        internal void Unsubscribe()
+        {
+            Source.MoveRequested -= OnSourceMove;
+        }
+
+        private void OnSourceMove(MoveContext context)
+        {
+            context.Include(Target);
+        }
+
         private Point GetCenter(CShape shape)
         {
             Rectangle bounds = shape.GetBounds();

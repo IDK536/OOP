@@ -7,8 +7,8 @@ namespace OOP.Core
         private List<CShape> shapes = new List<CShape>();
         private List<CArrow> arrows = new List<CArrow>();
 
-        public event EventHandler? Changed;
-        public event EventHandler? SelectionChanged;
+        public event Action? Changed;
+        public event Action? SelectionChanged;
 
         public Rectangle bounds { get; private set; }
 
@@ -57,6 +57,9 @@ namespace OOP.Core
                 loaded.Add(shape);
             }
 
+            ClearArrow();
+            ClearShapesToArrow();
+
             shapes.Clear();
             shapes.AddRange(loaded);
         }
@@ -88,12 +91,12 @@ namespace OOP.Core
 
         public void PushNotify()
         {
-            Changed?.Invoke(this, EventArgs.Empty);
+            Changed?.Invoke();
         }
 
         public void PushSelectionNotify()
         {
-            SelectionChanged?.Invoke(this, EventArgs.Empty);
+            SelectionChanged?.Invoke();
         }
 
         public CShape? FindShape(int x, int y)
@@ -179,14 +182,45 @@ namespace OOP.Core
                 if (thisArrow.Source == arrow.Source &&
                     thisArrow.Target == arrow.Target)
                 {
-                    throw new InvalidOperationException("Стрелка уже существует");
+                    throw new Exception("Стрелка уже существует");
                 }
             }
 
             arrows.Add(arrow);
+
+            arrow.Subscribe();
         }
-        public void Insert(int index, CArrow arrow) => arrows.Insert(index, arrow);
+        public void Insert(int index, CArrow arrow)
+        {
+            {
+                if (FindArrow(arrow.Source, arrow.Target) != null)
+                {
+                    throw new Exception(
+                        "Стрелка уже существует");
+                }
+
+                arrows.Insert(index, arrow);
+
+                arrow.Subscribe();
+            }
+        }
         public int IndexOf(CArrow arrow) => arrows.IndexOf(arrow);
-        public void Remove(CArrow arrow) => arrows.Remove(arrow);
+        public void Remove(CArrow arrow)
+        {
+            if (arrows.Remove(arrow))
+            {
+                arrow.Unsubscribe();
+            }
+        }
+
+        private void ClearArrow()
+        {
+            foreach(CArrow arrow in arrows)
+            {
+                arrow.Unsubscribe();
+            }
+
+            arrows.Clear();
+        }
     }
 }

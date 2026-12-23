@@ -26,36 +26,41 @@ namespace OOP.DefaultCommands
 
         public override bool Execute(Storage storage)
         {
-            for (int i = 0; i < storage.GetCount(); ++i)
+            MoveContext context = new MoveContext();
+
+            foreach (CShape shape in storage.GetRecursionShapes())
             {
-                if (storage[i].IsSelected)
+                if (shape.IsSelected)
                 {
-                    selections.Add(storage[i]);
-                    storage[i].Move(deltaX, deltaY);
-                    if (!storage[i].InWindow(storage.bounds))
-                    {
-                        for (int j = 0; j < selections.Count; ++j)
-                        {
-                            selections[j].Move(-deltaX, -deltaY);
-                        }
-                        return false;
-                    }
+                    context.Include(shape);
                 }
             }
 
-            if (selections.Count > 0)
+            foreach (CShape shape in context.Shapes)
             {
-                return true;
+                shape.Move(deltaX, deltaY);
+
+                selections.Add(shape);
+
+                if (!shape.InWindow(storage.bounds))
+                {
+                    UnExecute();
+
+                    selections.Clear();
+
+                    return false;
+                }
             }
 
-            return false;
+            return selections.Count > 0;
         }
 
         public override void UnExecute()
         {
-            for (int i = 0; i < selections.Count; i++)
+            foreach (CShape selection in selections)
+
             {
-                selections[i].Move(-deltaX, -deltaY);
+                selection.Move(-deltaX, -deltaY);
             }
         }
 

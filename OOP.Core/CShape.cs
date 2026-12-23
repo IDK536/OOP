@@ -17,6 +17,13 @@ namespace OOP.Core
 
         public bool IsSelected { get; set; } = false;
 
+        public event Action<MoveContext>? MoveRequested;
+
+        internal void NotifyMoveRequested(MoveContext context)
+        {
+            MoveRequested?.Invoke(context);
+        }
+
         virtual public void SetColor(Color color)
         {
             this.color = color;

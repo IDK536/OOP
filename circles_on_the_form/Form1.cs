@@ -59,7 +59,7 @@ namespace circles_on_the_form
             RebuildTree();
         }
 
-        private void Storrage_Changed(object? sender, EventArgs e)
+        private void Storrage_Changed()
         {
             RebuildTree();
 
@@ -496,7 +496,7 @@ namespace circles_on_the_form
             }
         }
 
-        private void Storage_SelectionChanged(object? sender, EventArgs e)
+        private void Storage_SelectionChanged()
         {
             foreach (TreeNode node in treeView1.Nodes)
             {
