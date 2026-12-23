@@ -213,6 +213,44 @@ namespace OOP.Core
             }
         }
 
+        public List<CArrowWithIndex> RemoveArrows(CShape shape, bool isIncludeChildren)
+        {
+            List<CArrowWithIndex> removed = new();
+
+            for (int i = arrows.Count - 1; i >= 0; --i)
+            {
+                CArrow arrow = arrows[i];
+                CShape source;
+                CShape target;
+                if (isIncludeChildren)
+                {
+                    source = arrow.Source.GetTopLevelOwner();
+                    target = arrow.Target.GetTopLevelOwner();
+                }
+                else
+                {
+                    source = arrow.Source;
+                    target = arrow.Target;
+                }
+
+                if (source == shape || target == shape)
+                {
+                    removed.Add(new CArrowWithIndex(arrow, i));
+                    Remove(arrow);
+                }
+            }
+
+            return removed;
+        }
+
+        public void RestoreArrows(List<CArrowWithIndex> removedArrows)
+        {
+            for (int i = removedArrows.Count - 1; i >= 0; --i)
+            {
+                removedArrows[i].InsertIn(this);
+            }
+        }
+
         private void ClearArrow()
         {
             foreach(CArrow arrow in arrows)

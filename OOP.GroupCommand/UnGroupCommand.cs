@@ -13,6 +13,8 @@ namespace OOP.GroupCommand
         private Storage? storage;
         private List<GroupState> selections = new();
 
+        private List<CArrowWithIndex> deleteArrows = new();
+
         public override bool Execute(Storage storage)
         {
             this.storage = storage;
@@ -38,6 +40,8 @@ namespace OOP.GroupCommand
                         child.IsSelected = true;
                         storage.Insert(i + j, child);
                     }
+
+                    deleteArrows.AddRange(storage.RemoveArrows(group, false));
                 }
             }
 
@@ -64,6 +68,8 @@ namespace OOP.GroupCommand
                 group.IsSelected = true;
                 storage!.Insert(state.Index, group);
             }
+
+            storage!.RestoreArrows(deleteArrows);
         }
 
         public override Command Clone()

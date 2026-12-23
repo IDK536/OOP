@@ -14,16 +14,22 @@ namespace OOP.DefaultCommands
 
 		private List<CShapeWithIndex> deleteShapes = new();
 
-		public override bool Execute(Storage storage)
+        private List<CArrowWithIndex> deleteArrows = new();
+
+        public override bool Execute(Storage storage)
 		{
 			this.storage = storage;
+
 			for (int i = 0; i < storage.GetCount(); ++i)
 			{
 				if (storage[i].IsSelected)
 				{
-					deleteShapes!.Add(new CShapeWithIndex(storage[i], i));
+                    deleteArrows.AddRange(storage.RemoveArrows(storage[i], true));
+
+                    deleteShapes!.Add(new CShapeWithIndex(storage[i], i));
 					this.storage.Remove(storage[i]);
-					--i;
+
+                    --i;
 				}
 			}
 
@@ -41,6 +47,8 @@ namespace OOP.DefaultCommands
 			{
 				deleteShapes[i].InsertIn(storage!);
 			}
+
+			storage!.RestoreArrows(deleteArrows);
 		}
 
 		public override Command Clone()
