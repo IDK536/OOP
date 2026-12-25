@@ -42,26 +42,91 @@ namespace OOP.Core
         {
             using StreamReader reader = new StreamReader(path);
 
-            if (!int.TryParse(reader.ReadLine(), out int count) || count < 0)
-                throw new InvalidDataException("Некорректное количество фигур.");
+            if (!int.TryParse(reader.ReadLine(), out int countShapes) || countShapes < 0)
+                throw new Exception("Некорректное количество фигур");
 
-            List<CShape> loaded = new List<CShape>();
+            List<CShape> loadedShapes = new List<CShape>();
 
-            for (int i = 0; i < count; ++i)
+            for (int i = 0; i < countShapes; ++i)
             {
                 string type = reader.ReadLine()!;
+
+                if (type == null || type == "")
+                {
+                    throw new Exception("Неверное количество данных(фигуры)");
+                }
 
                 CShape shape = factory.CreateShape(type)!;
 
                 shape.Load(reader, factory);
-                loaded.Add(shape);
+                loadedShapes.Add(shape);
             }
+
+            string? arrowLine = reader.ReadLine();
+            List<CArrow> loadedArrows = new();
+
+            if (arrowLine != null && arrowLine != "".Trim())
+            {
+                if (arrowLine != "Arrows")
+                {
+                    throw new Exception("Некоректный формат файла(Отсутствуют стрелки)");
+                }
+
+                if (!int.TryParse(reader.ReadLine(), out int countArrows) || countArrows < 0)
+                {
+                    throw new Exception("Некоректное количество стрелок");
+                }
+
+                List<CShape> allShapes = new();
+
+                foreach (CShape shape in loadedShapes)
+                {
+                    allShapes.AddRange(RecursionShapes(shape));
+                }
+
+                for (int i = 0; i < countArrows; ++i)
+                {
+                    string? line = reader.ReadLine();
+
+                    if (line == null || line == "")
+                    {
+                        throw new Exception("Неверное количество данных(стрелки)");
+                    }
+
+                    string[] parts = line.Split();
+
+                    if (parts.Length != 2 || !int.TryParse(parts[0], out int sourceId) || !int.TryParse(parts[1], out int targetId))
+                    {
+                        throw new Exception("Некоректное описание стрелки");
+                    }
+
+                    if (sourceId < 0 || targetId < 0 || sourceId >= allShapes.Count || targetId >= allShapes.Count)
+                    {
+                        throw new Exception("Стрелька ссылается на несуществующую фигуру");
+                    }
+
+                    CShape source = allShapes[sourceId];
+                    CShape target = allShapes[targetId];
+
+
+                    if (source == target || loadedArrows.Any(arrow => arrow.Source == source && arrow.Target == target))
+                    {
+                        throw new Exception("Невалидная стрелка");
+                    }
+
+                    loadedArrows.Add(new CArrow(source, target));
+                }
+            }
+            
+
 
             ClearArrow();
             ClearShapesToArrow();
 
             shapes.Clear();
-            shapes.AddRange(loaded);
+
+            shapes.AddRange(loadedShapes);
+            AddRange(loadedArrows);
         }
 
         public void Save(string path)
@@ -74,7 +139,30 @@ namespace OOP.Core
             {
                 shapes[i].Save(writer);
             }
+
+
+            Dictionary<CShape, int> shapesIds = new();
+
+            int id = 0;
+
+            foreach (CShape shape in GetRecursionShapes())
+            {
+                shapesIds.Add(shape, id);
+                id++;
+            }
+
+            writer.WriteLine("Arrows");
+            writer.WriteLine(arrows.Count);
+
+            foreach (CArrow arrow in arrows)
+            {
+                int sourceId = shapesIds[arrow.Source];
+                int targetId = shapesIds[arrow.Target];
+
+                writer.WriteLine($"{sourceId} {targetId}");
+            }
         }
+
 
         public bool IsShape(int x, int y)
         {
@@ -189,6 +277,13 @@ namespace OOP.Core
             arrows.Add(arrow);
 
             arrow.Subscribe();
+        }
+        public void AddRange(IEnumerable<CArrow> arrows)
+        {
+            foreach (CArrow arrow in arrows)
+            {
+                Add(arrow);
+            }
         }
         public void Insert(int index, CArrow arrow)
         {
