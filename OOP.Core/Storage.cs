@@ -51,7 +51,7 @@ namespace OOP.Core
             {
                 string type = reader.ReadLine()!;
 
-                if (type == null || type == "")
+                if (type == null || type.Trim() == "")
                 {
                     throw new Exception("Неверное количество данных(фигуры)");
                 }
@@ -65,7 +65,7 @@ namespace OOP.Core
             string? arrowLine = reader.ReadLine();
             List<CArrow> loadedArrows = new();
 
-            if (arrowLine != null && arrowLine != "".Trim())
+            if (arrowLine != null && arrowLine.Trim() != "")
             {
                 if (arrowLine != "Arrows")
                 {

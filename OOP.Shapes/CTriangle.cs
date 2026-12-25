@@ -92,7 +92,18 @@ namespace OOP.DefaultShapes
 
         public override void Load(StreamReader reader, IShapeFactory factory)
         {
-            string[] data = reader.ReadLine()!.Split();
+            string? line = reader.ReadLine();
+            if (line == null || line.Trim() == "")
+            {
+                throw new Exception("Некоректная запись фигуры");
+            }
+
+            string[] data = line.Split();
+            if (data.Length != 4)
+            {
+                throw new Exception("Некоректная запись фигуры");
+            }
+
             point.X = int.Parse(data[0]);
             point.Y = int.Parse(data[1]);
             radius = int.Parse(data[2]);

@@ -75,15 +75,15 @@ namespace circles_on_the_form
             try
             {
                 treeView1.Nodes.Clear();
+
+                int id = 0;
                 for (int i = 0; i < storage.GetCount(); ++i)
                 {
-                    TreeNode node = CreateShapeNode(storage[i]);
+                    TreeNode node = CreateShapeNode(storage[i], ref id);
                     treeView1.Nodes.Add(node);
                 }
 
                 treeView1.ExpandAll();
-
-                //treeView1.SelectedNode = FindSelectedNode(treeView1.Nodes);
             }
             finally
             {
@@ -92,21 +92,16 @@ namespace circles_on_the_form
             }
         }
 
-        private TreeNode CreateShapeNode(CShape shape)
+        private TreeNode CreateShapeNode(CShape shape, ref int id)
         {
-            TreeNode node = new TreeNode(shape.TypeName);
+            TreeNode node = new TreeNode($"{shape.TypeName} {id}");
+            ++id;
 
             node.Tag = shape;
 
-            //if (shape.IsSelected)
-            //{
-            //    node.BackColor = Color.LightBlue;
-            //    node.ForeColor = Color.Black;
-            //}
-
             foreach (CShape child in shape.GetChildren())
             {
-                TreeNode childNode = CreateShapeNode(child);
+                TreeNode childNode = CreateShapeNode(child, ref id);
                 node.Nodes.Add(childNode);
             }
 

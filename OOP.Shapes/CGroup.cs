@@ -146,11 +146,15 @@ namespace OOP.DefaultShapes
             string countLine = reader.ReadLine()!;
 
             if (!int.TryParse(countLine, out int count) || count <= 0)
-                throw new InvalidDataException("Некорректное количество фигур в группе.");
+                throw new Exception("Некорректное количество фигур в группе");
 
             for (int i = 0; i < count; ++i)
             {
-                string type = reader.ReadLine()!;
+                string? type = reader.ReadLine()!;
+                if (type == null || type.Trim() == "")
+                {
+                    throw new Exception("Некоректная запись фигуры");
+                }
 
                 CShape shape = factory.CreateShape(type);
 

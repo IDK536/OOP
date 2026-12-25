@@ -22,7 +22,7 @@ namespace OOP.DefaultShapes
                 case CGroup.typeName:
                     return new CGroup();
                 default:
-                    throw new InvalidDataException($"Неизвестный тип: {type}");
+                    throw new Exception($"Неизвестный тип: {type}");
 
             }
         }
